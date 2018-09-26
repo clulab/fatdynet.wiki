@@ -1,0 +1,223 @@
+# Compiling DyNet with SWIG support
+
+For the preparation of the DyNet libraries that are included in this repository, we standardized across the platforms on Oracle Java 1.8.0_162 and Scala 2.11.11 and 2.12.4.  These particular versions aren't necessarily required, but they are the ones tested and the ones to use for replication.  The instructions below explain how to install the current versions, which may be newer than what we used.
+
+## On Mac OS X
+
+###  Install homebrew, if you don't have it:
+`/usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"`
+
+### Install necessary tools:
+`xcode-select --install`
+
+`brew install cmake hg`
+
+`brew install --HEAD eigen`
+
+`brew install swig`
+
+`brew install sbt@1`
+
+### Clone DyNet:
+`git clone https://github.com/clab/dynet.git`
+
+OPTIONAL, if you choose to use a stable tag:
+
+`git checkout tags/2.0.3 -b 2.0.3`
+
+### Compile the C++ DyNet with SWIG support:
+`cd dynet/`
+
+`mkdir build`
+
+`cd build/`
+
+Before running the commands below:
+* Make sure that you use `sbt` version `1.1.x`. sbt version `0.x` doesn't work.
+* Open `../contrib/swig/build.sbt`, and add the `javaOptions` line discussed in [this issue](https://github.com/clab/dynet/issues/1416). 
+
+`cmake .. -DEIGEN3_INCLUDE_DIR=/usr/local/include/eigen3/ -DENABLE_CPP_EXAMPLES=ON -DENABLE_SWIG=ON -DSCALA_VERSION=2.12.4`
+
+If you want to generate the Python wrapper as well:
+* Run `pip install cython` before running the `cmake` command above; then
+* Add `` -DPYTHON=`which python` `` to the `cmake` command.
+
+Make sure that the current directory (`build/`) contains a `Makefile` now.
+
+`make -j 4`
+
+Change `4` in the command above to the number of cores on your machine. The 13'' MacBook Pro, for example, has 2 cores.
+
+### Check that the compilation succeeded (Scala):
+
+`cd contrib/swig`
+
+You should have 3 jar files in this directory. Then run this command in the same directory:
+
+`scala -cp dynet_swigJNI.jar:dynet_swigJNI_dylib.jar:dynet_swigJNI_scala_2.12.jar:target/scala-2.12/classes/ edu.cmu.dynet.examples.XorScala`
+
+You should see some output ending with these lines:
+```
+...
+iter = 27, loss = 1.8207658E-13
+iter = 28, loss = 5.77316E-14
+iter = 29, loss = 1.15463195E-14
+```
+
+### Check that the compilation succeeded (Python):
+
+```
+cd python
+python
+```
+
+In the Python REPL type:
+
+```
+import dynet as dy
+print(dy.__version__)
+pc = dy.ParameterCollection()
+```
+
+## On Linux (Ubuntu)
+
+These instructions are written with Ubuntu 18.04 in mind, but notes are being added for other versions as issues are encountered.
+
+### Tool
+
+You may not have pre-installed all the tools required for the procedure.  Depending on the completeness of the installation, possible missing pieces include "essential build tools," `hg` (mercurial), `git`, `cmake`, `swig`, `java`, `sbt`, and `scala`.  Whether or not these are already installed can often be tested with the `which` command.
+
+1. "Essential build tools" are miscellaneous utility programs that yet other programs expect to have already been installed.  To avoid surprises, double check:<br>
+`sudo apt-get install build-essential`
+1. `hg` (mercurial) is used only to fetch the source code to the *eigen* vector library which *dynet* depends on.<br>
+`sudo apt-get install mercurial`
+1. `git` is used to fetch the source code for *dynet*.<br>
+`sudo apt-get install git-core`
+1. `cmake` is used by *dynet* to build its Makefile.<br>
+`sudo apt-get install cmake`
+1. `swig` eventually creates the `scala` interface for *dynet*.  Version 3.0.11+ is required.
+    1. For Ubuntu 18.04, the standard version suffices.<br>
+    `sudo apt-get install swig`
+    1. For Ubuntu 16.04, the standard version is 3.0.8, so an alternative procedure is required.
+    These are based on instructions at [http://weegreenblobbie.com/?p=263](http://weegreenblobbie.com/?p=263).
+      ```
+        mkdir swig
+        cd swig
+        sudo apt-get install libpcre3-dev
+        wget -O swig-3.0.12.tar.gz https://downloads.sourceforge.net/project/swig/swig/swig-3.0.12/swig-3.0.12.tar.gz?r=https%3A%2F%2Fsourceforge.net%2Fprojects%2Fswig%2Ffiles%2Fswig%2Fswig-3.0.12%2Fswig-3.0.12.tar.gz%2Fdownload&ts=1486782132&use_mirror=superb-sea2
+        tar xf swig-3.0.12.tar.gz
+        cd swig-3.0.12
+        ./configure --prefix=/usr
+        make
+        sudo make install
+        swig -version
+        cd ../..
+      ```
+1. `java` is used both by `sbt` and `scala`.  It is likely to be pre-installed, but this command will get the current version if not.<br>
+`sudo apt-get install default-jdk`
+1. `sbt` helps `swig` provide the `scala` interface.  It is unfortunately not available from a preconfigured server, so more than one command is involved:<br>
+   ```
+   echo "deb https://dl.bintray.com/sbt/debian /" | sudo tee -a /etc/apt/sources.list.d/sbt.list
+   sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv 2EE0EA64E40A89B84B2DF73499E82A75642AC823
+   sudo apt-get update
+   sudo apt-get install sbt
+   ```
+1. `scala` is used at the end to test an example application.  Version 2.11.12 is the version that will be installed by default at the time of this writing, and it matches the `swig` configuration that expects 2.11.X.<br>
+`sudo apt-get install scala`
+
+### Code
+
+The *eigen* vector library and *dynet* "Dynamic Neural Network Toolkit" are distributed in source form and must be downloaded before they can be built.  These files will be written locally to the current directory, so `cd` to a good place first.
+
+1. *eigen* is retrieved with `hg` (mercurial) and will be automatically saved to a newly created `eigen` directory.<br>
+`hg clone https://bitbucket.org/eigen/eigen/ -r b2e267d`
+1. *dynet* is similarly retrieved with `git` and will be automatically saved to a newly created `dynet` directory.<br>
+`git clone https://github.com/clab/dynet.git`<br>
+`cd dynet`<br>
+`git checkout f1b365f`
+1. A single line needs to be appended to one of the *dynet* files, which can be done with the `echo` command.  This has to end up on a single line, but it is otherwise a good job for copy and paste.
+   ```
+   echo -e "\njavaOptions in Test ++= Seq(\"-Xms1G\", \"-XX:+CMSClassUnloadingEnabled\", \"-XX:+UseConcMarkSweepGC\")" >> contrib/swig/build.sbt
+   ```
+
+### Build
+
+Once everything is in place, only a few commands are necessary for the build.  These commands assume that you are still in the `dynet` subdirectory.
+```
+mkdir build
+cd build
+cmake .. -DEIGEN3_INCLUDE_DIR=../../eigen -DENABLE_CPP_EXAMPLES=ON -DENABLE_SWIG=ON 
+```
+
+This should result in a `Makefile` having been placed in the current directory.  For this next step, you need to know the number of cores your machine has.  Don't be surprised if this step shows many compiler warnings, but hopefully no errors.
+```
+make
+```
+
+### Test
+
+The build should have resulted in several files having been placed in `contrib/swig`:
+
+* `dynet_swigJNI_dylib.jar` which contains the compiled *dynet* library
+* `dynet_swigJNI.jar` which contains the `java` interface to *dynet*
+* `dynet_swigJNI_scala_2.11.jar` (version number may differ) which contains the `scala` interface to *dynet*
+
+A test program is available to check the build.
+```
+cd contrib/swig
+scala -cp dynet_swigJNI.jar:dynet_swigJNI_dylib.jar:dynet_swigJNI_scala_2.11.jar:target/scala-2.11/classes/edu.cmu.dynet.examples.XorScala
+```
+
+Expected output is something substantially similar to the text below:
+```
+Running XOR example
+[dynet] random seed: 2817614717
+[dynet] allocating memory: 512MB
+[dynet] memory allocation done.
+Dynet initialized!
+
+Computation graphviz structure:
+digraph G {
+...
+}
+
+Training...
+iter = 0, loss = 20667546
+...
+iter = 29, loss = 8.7239105E-10
+...
+```
+### Update
+
+The instructions above resulted in a jar file appropriate for Scala 2.11, which is the default set in one of the files.  It is possible to build for version 2.12 as well.
+
+1. If you just finished testing, it is probably better to get out of the build directory and back into the one that contains subdirectories `eigen` and `dynet`.<br>
+`cd ../../../..`
+1. Remove the older version of `scala`.<br>
+`sudo apt-get remove scala`
+1. Download the newer version, which doesn't seem to be available via `apt-get`.  This will write the file to the current directory.<br>
+`sudo wget http://scala-lang.org/files/archive/scala-2.12.4.deb`
+1. Now install it.<br>
+`sudo dpkg -i scala-2.12.4.deb`
+1. Change directory again in preparation for a new build.<br>
+`cd dynet`
+1. Move the previous build out of the way.<br>
+`mv build build_scala_2.11`
+1. Create a directory for the new build and `cd` to it.<br>
+`mkdir build_scala_2.12`<br>
+`cd build_scala_2.12`
+1. Run the `cmake` command again, but add a parameter that specifies the Scala version to be used.
+   ```
+   cmake .. -DSCALA_VERSION=2.12.4 -DEIGEN3_INCLUDE_DIR=../../eigen -DENABLE_CPP_EXAMPLES=ON -DENABLE_SWIG=ON
+   ```
+1. Run `make` as before.<br>
+`make`
+1. Test again, using the updated but abbreviated Scala version number, which is 2.12 here.
+   ```
+   cd contrib/swig
+   scala -cp dynet_swigJNI.jar:dynet_swigJNI_dylib.jar:dynet_swigJNI_scala_2.12.jar:target/scala-2.12/classes/ edu.cmu.dynet.examples.XorScala
+   ```
+
+## On Windows
+
+TODO
