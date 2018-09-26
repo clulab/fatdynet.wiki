@@ -1,5 +1,3 @@
-# Compiling DyNet with SWIG support
-
 For the preparation of the DyNet libraries that are included in this repository, we standardized across the platforms on Oracle Java 1.8.0_162 and Scala 2.11.11 and 2.12.4.  These particular versions aren't necessarily required, but they are the ones tested and the ones to use for replication.  The instructions below explain how to install the current versions, which may be newer than what we used.
 
 ## On Mac OS X
