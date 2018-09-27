@@ -152,6 +152,13 @@ This should result in a `Makefile` having been placed in the current directory. 
 make
 ```
 
+Unit testing is performed as part of the build process.  If unit tests fail for any reason, the build does not complete.
+This has happened with older versions of Ubuntu.  You may be able to force the build to completion by hiding the unit tests in a renamed directory and trying again.
+```
+mv ../contrib/swig/src/test ../contrib/swig/src/test-hide
+make
+```
+
 ### Test
 
 The build should have resulted in several files having been placed in `contrib/swig`:
