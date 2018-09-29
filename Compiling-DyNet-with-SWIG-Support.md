@@ -144,7 +144,7 @@ Once everything is in place, only a few commands are necessary for the build.  T
 ```
 mkdir build
 cd build
-cmake .. -DEIGEN3_INCLUDE_DIR=../eigen -DENABLE_CPP_EXAMPLES=ON -DENABLE_SWIG=ON 
+cmake .. -DEIGEN3_INCLUDE_DIR=../../eigen -DENABLE_CPP_EXAMPLES=ON -DENABLE_SWIG=ON 
 ```
 
 This should result in a `Makefile` having been placed in the current directory.  For this next step, you need to know the number of cores your machine has.  Don't be surprised if this step shows many compiler warnings, but hopefully no errors.
@@ -213,7 +213,7 @@ The instructions above resulted in a jar file appropriate for Scala 2.11, which 
 `cd build`
 1. Run the `cmake` command again, but add a parameter that specifies the Scala version to be used.
    ```
-   cmake .. -DSCALA_VERSION=2.12.4 -DEIGEN3_INCLUDE_DIR=../eigen -DENABLE_CPP_EXAMPLES=ON -DENABLE_SWIG=ON
+   cmake .. -DSCALA_VERSION=2.12.4 -DEIGEN3_INCLUDE_DIR=../../eigen -DENABLE_CPP_EXAMPLES=ON -DENABLE_SWIG=ON
    ```
 1. Run `make` as before.<br>
 `make`
