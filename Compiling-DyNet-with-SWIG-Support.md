@@ -170,7 +170,7 @@ The build should have resulted in several files having been placed in `contrib/s
 A test program is available to check the build.
 ```
 cd contrib/swig
-scala -cp dynet_swigJNI.jar:dynet_swigJNI_dylib.jar:dynet_swigJNI_scala_2.11.jar:target/scala-2.11/classes/edu.cmu.dynet.examples.XorScala
+scala -cp dynet_swigJNI.jar:dynet_swigJNI_dylib.jar:dynet_swigJNI_scala_2.11.jar:target/scala-2.11/classes/ edu.cmu.dynet.examples.XorScala
 ```
 
 Expected output is something substantially similar to the text below:
