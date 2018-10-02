@@ -1,6 +1,12 @@
-For the preparation of the DyNet libraries that are included in this repository, we standardized across the platforms on Oracle Java 1.8.0_162 and Scala 2.11.11 and 2.12.4.  These particular versions aren't necessarily required, but they are the ones tested and the ones to use for replication.  The instructions below explain how to install the current versions, which may be newer than what we used.
+For the preparation of the DyNet libraries that are included in this repository, we standardized across the platforms on Oracle Java 1.8.0_162 and Scala 2.11.11 and 2.12.4.  These particular versions aren't necessarily required, but they are the ones tested and the ones to use for replication.
 
-## On Mac OS X
+- <a href="#mac">Mac</a>
+- <a href="#linux">Linux</a>
+- <a href="#windows">Windows</a>
+
+***
+
+## On <a id="mac">Mac</a> OS X
 
 ###  Install homebrew, if you don't have it:
 `/usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"`
@@ -77,7 +83,7 @@ print(dy.__version__)
 pc = dy.ParameterCollection()
 ```
 
-## On Linux (Ubuntu)
+## On <a id="linux">Linux</a>
 
 These instructions are written with Ubuntu 18.04 in mind, but notes are being added for other versions as issues are encountered.
 
@@ -225,6 +231,6 @@ Again, if you are using an Ubuntu version earlier than 18.04, you may have to ch
    scala -cp dynet_swigJNI.jar:dynet_swigJNI_dylib.jar:dynet_swigJNI_scala_2.12.jar:target/scala-2.12/classes/ edu.cmu.dynet.examples.XorScala
    ```
 
-## On Windows
+## On <a id="windows">Windows</a>
 
 TODO
