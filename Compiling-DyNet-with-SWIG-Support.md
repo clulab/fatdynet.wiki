@@ -85,8 +85,27 @@ pc = dy.ParameterCollection()
 
 ## On <a id="linux">Linux</a>
 
-These instructions are written with Ubuntu 18.04 in mind, but notes are being added for other versions as issues are encountered.
-
+These instructions are written with Ubuntu 18.04 in mind, but notes are being added for other versions as issues are encountered.  For reference, these are the relevant parts of the directory structure that result from these instructions:
+```
+- eigen
+- dynet
+   - build
+      - dynet
+        - libdynet.so
+      - contrib
+        - swig
+          - dynet_swigJNI.jar
+          - dynet_swigJNI_dylib.jar
+          - dynet_swigJNI_scala_2.11.jar
+          - target
+            - scala-2.11
+              - classes
+                - edu
+                  - cmu
+                    - dynet
+                      - examples
+                        - XorScala.class
+```
 ### Tool
 
 You may not have pre-installed all the tools required for the procedure.  Depending on the completeness of the installation, possible missing pieces include "essential build tools," `hg` (mercurial), `git`, `cmake`, `swig`, `java`, `sbt`, and `scala`.  Whether or not these are already installed can often be tested with the `which` command.
@@ -233,4 +252,8 @@ Again, if you are using an Ubuntu version earlier than 18.04, you may have to ch
 
 ## On <a id="windows">Windows</a>
 
-TODO
+### Tool
+### Code
+### Build
+### Test
+### Update
