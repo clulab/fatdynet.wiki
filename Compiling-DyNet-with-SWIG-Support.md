@@ -87,6 +87,10 @@ pc = dy.ParameterCollection()
 
 These instructions are written with Ubuntu 18.04 in mind, but notes are being added for other versions as issues are encountered.  For reference, these are the relevant parts of the directory structure that result from these instructions:
 ```
+- swig
+  - swig-3.0.12.tar.gz
+  - swig-3.0.12
+    - configure
 - eigen
 - dynet
    - build
@@ -136,7 +140,7 @@ You may not have pre-installed all the tools required for the procedure.  Depend
         swig -version
         cd ../..
       ```
-1. `java` is used both by `sbt` and `scala`.  It is likely to be pre-installed, but this command will get the current version if not.<br>
+1. `java` is used both by `sbt` and `scala`.  It is likely to be pre-installed, but this command will get the current version if not.  We used version 1.8.0_162, which may require a different installation procedure.<br>
 `sudo apt-get install default-jdk`
 1. `sbt` helps `swig` provide the `scala` interface.  It is unfortunately not available from a preconfigured server, so more than one command is involved:<br>
    ```
