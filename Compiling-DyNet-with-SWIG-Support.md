@@ -140,12 +140,13 @@ The *eigen* vector library and *dynet* "Dynamic Neural Network Toolkit" are dist
 
 ### Build
 
-Once everything is in place, only a few commands are necessary for the build.  These commands assume that you are still in the `dynet` subdirectory.
+Once everything is in place, only a few commands are necessary for the build.  These commands assume that you are still in the `dynet` subdirectory and using Ubuntu 18.04.
 ```
 mkdir build
 cd build
 cmake .. -DSCALA_VERSION=2.11.11 -DEIGEN3_INCLUDE_DIR=../../eigen -DENABLE_CPP_EXAMPLES=ON -DENABLE_SWIG=ON 
 ```
+If you are using an earlier version and get an error message, try changing `../../eigen` to just `../eigen`.
 
 This should result in a `Makefile` having been placed in the current directory.  For this next step, you need to know the number of cores your machine has.  Don't be surprised if this step shows many compiler warnings, but hopefully no errors.
 ```
@@ -215,6 +216,7 @@ The instructions above resulted in a jar file appropriate for Scala 2.11, which 
    ```
    cmake .. -DSCALA_VERSION=2.12.4 -DEIGEN3_INCLUDE_DIR=../../eigen -DENABLE_CPP_EXAMPLES=ON -DENABLE_SWIG=ON
    ```
+Again, if you are using an Ubuntu version earlier than 18.04, you may have to change `../../eigen` to `../eigen`.
 1. Run `make` as before.<br>
 `make`
 1. Test again, using the updated but abbreviated Scala version number, which is 2.12 here.
