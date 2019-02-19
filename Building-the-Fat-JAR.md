@@ -21,7 +21,7 @@ As a result, the file `libdynet_swig.jnilib` should appear in the current direct
 
 ## On <a id="linux">Linux</a>
 
-There are two issues to be addressed, one before compilation and the other after.  The former involves the specified machine architecture and the latter the location of the linked, dependent libraries.
+There are two issues to be addressed, one before the build and the other after.  The former involves the specified machine architecture and the latter the location of the linked, dependent libraries.
 
 In the main, top-level `dynet` directory there is a file `CMakeLists.txt` which includes a line, presently the 85th, to specify the machine architecture used for compilation.
 ```cmake
@@ -44,6 +44,8 @@ The resulting file is fit for inclusion in fatdynet as described further below.
 
 
 ## On <a id="windows">Windows</a>
+
+The operating system specific file `dynet_swig.dll`, which results from the Windows build, can be used directly for the fat jar.  There are various problems generating further files, but others are identical across platform, so the Linux versions have been used.  Nothing needs to be done after the build as long as the appropriate steps were taken before the build.
 
 # <a id="project">Project Structure</a>
 
