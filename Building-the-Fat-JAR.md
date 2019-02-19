@@ -27,12 +27,12 @@ In the main, top-level `dynet` directory there is a file `CMakeLists.txt` which 
 ```cmake
   set(CMAKE_CXX_FLAGS_RELEASE "-funroll-loops -Ofast -march=native")
 ```
-The value of `native` ensures that the resulting code will run on the machine at hand, but not necessarily that it will run on similar machines with, for example, an AMD or Xeon processor.  A more generic option is `x86-64` which is what has been used for `fatdynet`.  The value should be changed before the build begins, i.e., before the `cmake` or `make` commands are issued.
+The value of `native` ensures that the resulting code will run on the machine at hand, but not necessarily that it will run on similar machines with, for example, an AMD or Xeon processor.  A more generic `x86-64` option is used for `fatdynet`.  The value should be changed before the build begins, i.e., before the `cmake` or `make` commands are issued.
 ```cmake
   set(CMAKE_CXX_FLAGS_RELEASE "-funroll-loops -Ofast -march=x86-64")
 ```
 
-At some time after the build stage has completed, the compiled files need to be relinked so that they can can be deployed more flexibly.  By default, library files are hard-wired to their present location.  This will prevent them from working from within the fat jar produced by this project.  The following command should be executed from the `dynet/build` directory:
+At some time after the build stage has completed, the compiled files need to be relinked so that they can can be deployed more flexibly.  By default, they are hard-wired to their present location.  This will prevent them from working from within the fat jar produced by this project.  The following command should be executed from the `dynet/build` directory:
 ```bash
 /usr/bin/c++ -fPIC -DEIGEN_FAST_MATH -fPIC -fno-finite-math-only -Wall -Wno-missing-braces -std=c++11 -g -funroll-loops -Ofast -march=native -shared -Wl,-soname,libdynet_swig.so,-z,muldefs -o libdynet_swig.so dynet/CMakeFiles/dynet.dir/aligned-mem-pool.cc.o dynet/CMakeFiles/dynet.dir/cfsm-builder.cc.o dynet/CMakeFiles/dynet.dir/deep-lstm.cc.o dynet/CMakeFiles/dynet.dir/devices.cc.o dynet/CMakeFiles/dynet.dir/dict.cc.o dynet/CMakeFiles/dynet.dir/dim.cc.o dynet/CMakeFiles/dynet.dir/dynet.cc.o dynet/CMakeFiles/dynet.dir/exec.cc.o dynet/CMakeFiles/dynet.dir/expr.cc.o dynet/CMakeFiles/dynet.dir/fast-lstm.cc.o dynet/CMakeFiles/dynet.dir/globals.cc.o dynet/CMakeFiles/dynet.dir/grad-check.cc.o dynet/CMakeFiles/dynet.dir/graph.cc.o dynet/CMakeFiles/dynet.dir/gru.cc.o dynet/CMakeFiles/dynet.dir/hsm-builder.cc.o dynet/CMakeFiles/dynet.dir/init.cc.o dynet/CMakeFiles/dynet.dir/io.cc.o dynet/CMakeFiles/dynet.dir/lstm.cc.o dynet/CMakeFiles/dynet.dir/mem.cc.o dynet/CMakeFiles/dynet.dir/model.cc.o dynet/CMakeFiles/dynet.dir/nodes-activations.cc.o dynet/CMakeFiles/dynet.dir/nodes-affinetransform.cc.o dynet/CMakeFiles/dynet.dir/nodes-argmax.cc.o dynet/CMakeFiles/dynet.dir/nodes-arith-const.cc.o dynet/CMakeFiles/dynet.dir/nodes-arith-cwise.cc.o dynet/CMakeFiles/dynet.dir/nodes-arith-sum.cc.o dynet/CMakeFiles/dynet.dir/nodes-arith-unary.cc.o dynet/CMakeFiles/dynet.dir/nodes-concat.cc.o dynet/CMakeFiles/dynet.dir/nodes-const.cc.o dynet/CMakeFiles/dynet.dir/nodes-contract.cc.o dynet/CMakeFiles/dynet.dir/nodes-conv.cc.o dynet/CMakeFiles/dynet.dir/nodes-conv2d.cc.o dynet/CMakeFiles/dynet.dir/nodes-dropout.cc.o dynet/CMakeFiles/dynet.dir/nodes-flow.cc.o dynet/CMakeFiles/dynet.dir/nodes-hinge.cc.o dynet/CMakeFiles/dynet.dir/nodes-linalg.cc.o dynet/CMakeFiles/dynet.dir/nodes-logsumexp.cc.o dynet/CMakeFiles/dynet.dir/nodes-losses.cc.o dynet/CMakeFiles/dynet.dir/nodes-lstm.cc.o dynet/CMakeFiles/dynet.dir/nodes-matrixmultiply.cc.o dynet/CMakeFiles/dynet.dir/nodes-maxpooling2d.cc.o dynet/CMakeFiles/dynet.dir/nodes-minmax.cc.o dynet/CMakeFiles/dynet.dir/nodes-moments.cc.o dynet/CMakeFiles/dynet.dir/nodes-cumulative.cc.o dynet/CMakeFiles/dynet.dir/nodes-normalization.cc.o dynet/CMakeFiles/dynet.dir/nodes-norms.cc.o dynet/CMakeFiles/dynet.dir/nodes-pickneglogsoftmax.cc.o dynet/CMakeFiles/dynet.dir/nodes-random.cc.o dynet/CMakeFiles/dynet.dir/nodes-select.cc.o dynet/CMakeFiles/dynet.dir/nodes-similarities.cc.o dynet/CMakeFiles/dynet.dir/nodes-softmaxes.cc.o dynet/CMakeFiles/dynet.dir/nodes-to-device.cc.o dynet/CMakeFiles/dynet.dir/nodes-trig.cc.o dynet/CMakeFiles/dynet.dir/param-init.cc.o dynet/CMakeFiles/dynet.dir/param-nodes.cc.o dynet/CMakeFiles/dynet.dir/pretrain.cc.o dynet/CMakeFiles/dynet.dir/rnn-state-machine.cc.o dynet/CMakeFiles/dynet.dir/rnn.cc.o dynet/CMakeFiles/dynet.dir/saxe-init.cc.o dynet/CMakeFiles/dynet.dir/shadow-params.cc.o dynet/CMakeFiles/dynet.dir/tensor.cc.o dynet/CMakeFiles/dynet.dir/training.cc.o dynet/CMakeFiles/dynet.dir/treelstm.cc.o dynet/CMakeFiles/dynet.dir/weight-decay.cc.o contrib/swig/CMakeFiles/dynet_swig.dir/dynet_swigJAVA_wrap.cxx.o -lpthread 
 ```
@@ -64,7 +64,7 @@ The diagram below shows the directory structure of the `fatdynet` project and ex
               - examples
                 - XorExample.java comes from dynet/contrib/swig/src/main/java/edu/cmu/dynet/examples/XorExample.java
               - internal
-                - * all come from dynet/build/contrib/swwig/java/src/edu/cmu/dynet
+                - * all come from dynet/build/contrib/swig/java/src/edu/cmu/dynet
       - resources
         - dynet_swig.dll comes from dynet/build/contrib/swig/Release/dynet_swig.dll on Windows
         - libdynet_swig.jnilib comes from dynet/build/dynet/libdynet_swig.jnilib on Mac
@@ -91,6 +91,4 @@ The diagram below shows the directory structure of the `fatdynet` project and ex
   - build.sbt
   - README.md
   - version.sbt
-
 ```
-
