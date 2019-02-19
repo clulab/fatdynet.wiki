@@ -256,8 +256,30 @@ Again, if you are using an Ubuntu version earlier than 18.04, you may have to ch
 
 ## On <a id="windows">Windows</a>
 
+The Windows edition of DyNet is the least tested of the platforms and not all components could be built successfully.  Instead, the crucial platform-specific `dynet_swig.dll` was built on Windows and other cross-platform files were borrowed from the Linux version.  The parts of the directory structure relevant to the instructions below are shown here:
+```
+- dynet
+- eigen-eigen-b2e267dc99d4
+- swigin-3.0.12.zip
+- swigwin-3.0.12
+  - swigwin-3.0.12
+    - swig.exe
+```
+
 ### Tool
+Almost all of the necessary tools can be obtained with a web browser and do not require separate programs.  Since only a partial build is performed, none of the Java, Scala, or `sbt` tools need to be installed.
+1. `cmake` will be used to generate the Visual Studio project files.  It can be downloaded and installed in the normal way from<br>
+`https://cmake.org/files/v3.12/cmake-3.12.0-win64-x64.msi`
+1. The `scala` interface will be created by `swig`, which can be downloaded from<br>
+`http://prdownloads.sourceforge.net/swig/swigwin-3.0.12.zip`<br>
+Place the file as shown in the diagram above and unzip it so that the directory structures match.
+1. Visual Studio can be downloaded from somehere near<br>
+`https://visualstudio.microsoft.com/vs/older-downloads/`<br>
+The 2015 version was used for this project.
+
 ### Code
+
+
 ### Build
 ### Test
 ### Update
