@@ -49,7 +49,48 @@ The operating system specific file `dynet_swig.dll`, which results from the Wind
 
 # <a id="project">Project Structure</a>
 
-The diagram below shows the directory structure of the `fatdynet` project and explains briefly where the files original, especially when they are taken from the DyNet build.
+The diagram below shows the directory structure of the `fatdynet` project and explains briefly where the files originate when they are taken from the DyNet build.  Unless otherwise specified, files come from the Linux version.
+```
+- fatdynet
+  - project
+    - build.properties
+    - plugins.sbt
+  - src
+    - main
+      - java
+        - edu
+          - cmu
+            - dynet
+              - examples
+                - XorExample.java comes from dynet/contrib/swig/src/main/java/edu/cmu/dynet/examples/XorExample.java
+              - internal
+                - * all come from dynet/build/contrib/swwig/java/src/edu/cmu/dynet
+      - resources
+        - dynet_swig.dll comes from dynet/build/contrib/swig/Release/dynet_swig.dll on Windows
+        - libdynet_swig.jnilib comes from dynet/build/dynet/libdynet_swig.jnilib on Mac
+        - libdynet_swig.so comes from dynet/build/dynet/libdynet_swig.so on Linux
+      - scala
+        - edu
+          - cmu
+            - dynet
+              - examples
+                - XorScala.scala comes from dynet/contrib/swig/src/main/scala/edu/cmu/dynet/examples/XorExample.java
+        - org
+          - clulab
+            - fatdynet
+              - *
+    - test
+      - scala
+        - org
+          - clulab
+            - fatdynet
+              - test
+                - *
+  - .gitignore
+  - .travis.yml
+  - build.sbt
+  - README.md
+  - version.sbt
 
-
+```
 
