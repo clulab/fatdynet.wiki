@@ -27,7 +27,7 @@ For the preparation of the DyNet libraries that are included in this repository,
 
 OPTIONAL, if you choose to use a stable tag:
 
-`git checkout tags/2.0.3 -b 2.0.3`
+`git checkout tags/2.1 -b 2.1`
 
 ### Compile the C++ DyNet with SWIG support:
 `cd dynet/`
@@ -157,7 +157,7 @@ You may not have pre-installed all the tools required for the procedure.  Depend
 The *eigen* vector library and *dynet* "Dynamic Neural Network Toolkit" are distributed in source form and must be downloaded before they can be built.  These files will be written locally to the current directory, so `cd` to a good place first.
 
 1. *eigen* is retrieved with `hg` (mercurial) and will be automatically saved to a newly created `eigen` directory.<br>
-`hg clone https://bitbucket.org/eigen/eigen/ -r b2e267d`
+`hg clone https://bitbucket.org/eigen/eigen/ -r d9d3e80`
 1. *dynet* is similarly retrieved with `git` and will be automatically saved to a newly created `dynet` directory.<br>
 `git clone https://github.com/clab/dynet.git`<br>
 `cd dynet`<br>
