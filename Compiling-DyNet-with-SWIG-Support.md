@@ -274,7 +274,7 @@ The Windows edition of DyNet is the least tested of the platforms and not all co
 The redundancy is a side-effect of using the default `Extract All...` option when unzipping.
 
 ### Tool
-Almost all of the necessary tools can be obtained with a web browser and do not require separate programs.  Since only a partial build is performed, none of the Java, Scala, or `sbt` tools need to be installed.
+All of the necessary tools can be obtained with a web browser and do not require separate download programs.  Since only a partial build is performed, none of the Java, Scala, or `sbt` tools needs to be installed.
 1. `cmake` will be used to generate the Visual Studio project files.  It can be downloaded and installed in the normal way from<br>
 `https://cmake.org/files/v3.12/cmake-3.12.0-win64-x64.msi`
 1. The Scala interface will be created by `swig`, which can be downloaded from<br>
