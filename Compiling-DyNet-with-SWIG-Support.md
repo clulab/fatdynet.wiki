@@ -264,12 +264,8 @@ The Windows edition of DyNet is the least tested of the platforms and not all co
 - eigen-eigen-b2e267dc99d4
   - eigen-eigen-b2e267dc99d4
     - Eigen
-- swigwin-3.0.12
-  - swigwin-3.0.12
-    - swig.exe
 - dynet-2.1.zip
 - eigen-eigen-b2e267dc99d4.zip
-- swigwin-3.0.12.zip
 ```
 The redundancy is a side-effect of using the default `Extract All...` option when unzipping.
 
@@ -277,12 +273,10 @@ The redundancy is a side-effect of using the default `Extract All...` option whe
 All of the necessary tools can be obtained with a web browser and do not require separate download programs.  Since only a partial build is performed, none of the Java, Scala, or `sbt` tools needs to be installed.
 1. `cmake` will be used to generate the Visual Studio project files.  It can be downloaded and installed in the normal way from<br>
 `https://cmake.org/files/v3.12/cmake-3.12.0-win64-x64.msi`
-1. The Scala interface will be created by `swig`, which can be downloaded from<br>
-`http://prdownloads.sourceforge.net/swig/swigwin-3.0.12.zip`<br>
-Place the file as shown in the diagram above and unzip it so that the directory structures match.
-1. Visual Studio can be downloaded from somehere near<br>
+It is necessary that `cmake` be available from the command line, so be sure that it is added to your `Path`, even if only temporarily.
+1. Visual Studio can be downloaded from somewhere near<br>
 `https://visualstudio.microsoft.com/vs/older-downloads/`<br>
-The 2015 version was used for this project.
+The 2015 version was used for this project.  Visual Studio will not be called from the command line, so it is not necessary to alter the path for it.
 
 ### Code
 Similarly, the code can be downloaded without specialized programs.
