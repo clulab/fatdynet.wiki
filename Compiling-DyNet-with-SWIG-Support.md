@@ -283,10 +283,10 @@ The 2015 version was used for this project.  Visual Studio will not be called fr
 ### Code
 Similarly, the code can be downloaded without specialized programs.
 1. The preferred release of *eigen* is found at<br>
-`https://bitbucket.org/eigen/eigen/get/b2e267d.zip`
+`https://bitbucket.org/eigen/eigen/get/b2e267d.zip`<br>
 Download it and install into the directory structure shown above.
 1. *dynet* itself is available from<br>
-`https://github.com/clab/dynet/archive/2.1.zip<br>`
+`https://github.com/clab/dynet/archive/2.1.zip`<br>
 Again download and unzip to match the structure above.
 
 ### Build
