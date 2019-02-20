@@ -261,6 +261,8 @@ The Windows edition of DyNet is the least tested of the platforms and not all co
 - dynet-2.1
   - dynet-2.1
     - dynet
+      - build
+        - dynet.sln
 - eigen-eigen-b2e267dc99d4
   - eigen-eigen-b2e267dc99d4
     - Eigen
@@ -284,7 +286,7 @@ Similarly, the code can be downloaded without specialized programs.
 `https://bitbucket.org/eigen/eigen/get/b2e267d.zip`
 Download it and install into the directory structure shown above.
 1. *dynet* itself is available from<br>
-https://github.com/clab/dynet/archive/2.1.zip<br>
+`https://github.com/clab/dynet/archive/2.1.zip<br>`
 Again download and unzip to match the structure above.
 
 ### Build
