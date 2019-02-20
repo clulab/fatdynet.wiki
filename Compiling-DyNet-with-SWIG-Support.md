@@ -291,7 +291,7 @@ Similarly, the code can be downloaded without specialized programs.
 Download it and install into the directory structure shown above.
 1. *dynet* itself is available from<br>
 https://github.com/clab/dynet/archive/2.1.zip<br>
-Again download and unzip to matche the structure above.
+Again download and unzip to match the structure above.
 
 ### Build
 
