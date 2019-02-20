@@ -274,7 +274,7 @@ The redundancy is a side-effect of using the default `Extract All...` option whe
 ### Tool
 All of the necessary tools can be obtained with a web browser and do not require separate download programs.  Since only a partial build is performed, none of the Java, Scala, or `sbt` tools needs to be installed.
 1. `cmake` will be used to generate the Visual Studio project files.  It can be downloaded and installed in the normal way from<br>
-`https://cmake.org/files/v3.12/cmake-3.12.0-win64-x64.msi`
+`https://cmake.org/files/v3.12/cmake-3.12.0-win64-x64.msi`<br>
 It is necessary that `cmake` be available from the command line, so be sure that it is added to your `Path`, even if only temporarily.
 1. Visual Studio can be downloaded from somewhere near<br>
 `https://visualstudio.microsoft.com/vs/older-downloads/`<br>
