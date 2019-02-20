@@ -258,19 +258,26 @@ Again, if you are using an Ubuntu version earlier than 18.04, you may have to ch
 
 The Windows edition of DyNet is the least tested of the platforms and not all components could be built successfully.  Instead, the crucial platform-specific `dynet_swig.dll` was built on Windows and other cross-platform files were borrowed from the Linux version.  The parts of the directory structure relevant to the instructions below are shown here:
 ```
-- dynet
+- dynet-2.1
+  - dynet-2.1
+    - dynet
 - eigen-eigen-b2e267dc99d4
-- swigin-3.0.12.zip
+  - eigen-eigen-b2e267dc99d4
+    - Eigen
 - swigwin-3.0.12
   - swigwin-3.0.12
     - swig.exe
+- dynet-2.1.zip
+- eigen-eigen-b2e267dc99d4.zip
+- swigwin-3.0.12.zip
 ```
+The redundancy is a side-effect of using the default `Extract All...` option when unzipping.
 
 ### Tool
 Almost all of the necessary tools can be obtained with a web browser and do not require separate programs.  Since only a partial build is performed, none of the Java, Scala, or `sbt` tools need to be installed.
 1. `cmake` will be used to generate the Visual Studio project files.  It can be downloaded and installed in the normal way from<br>
 `https://cmake.org/files/v3.12/cmake-3.12.0-win64-x64.msi`
-1. The `scala` interface will be created by `swig`, which can be downloaded from<br>
+1. The Scala interface will be created by `swig`, which can be downloaded from<br>
 `http://prdownloads.sourceforge.net/swig/swigwin-3.0.12.zip`<br>
 Place the file as shown in the diagram above and unzip it so that the directory structures match.
 1. Visual Studio can be downloaded from somehere near<br>
@@ -278,8 +285,17 @@ Place the file as shown in the diagram above and unzip it so that the directory 
 The 2015 version was used for this project.
 
 ### Code
-
+Similarly, the code can be downloaded without specialized programs.
+1. The preferred release of *eigen* is found at<br>
+`https://bitbucket.org/eigen/eigen/get/b2e267d.zip`
+Download it and install into the directory structure shown above.
+1. *dynet* itself is available from<br>
+https://github.com/clab/dynet/archive/2.1.zip<br>
+Again download and unzip to matche the structure above.
 
 ### Build
+
+
+
 ### Test
 ### Update
