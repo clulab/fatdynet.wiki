@@ -38,7 +38,8 @@ OPTIONAL, if you choose to use a stable tag:
 
 Before running the commands below:
 * Make sure that you use `sbt` version `1.1.x`. sbt version `0.x` doesn't work.
-* Open `../contrib/swig/build.sbt`, and add the `javaOptions` line discussed in [this issue](https://github.com/clab/dynet/issues/1416). 
+* Open `../contrib/swig/build.sbt`, and add the `javaOptions` line discussed in [this issue](https://github.com/clab/dynet/issues/1416).
+* If your goal to produce Java files that are also compatible with Windows, one line of `../contrib/swig/dynet_swig.i` needs to be modified.  The Linux <a href="#user-content-linuxswig">instructions</a> below explain a procedure that can be used on a Mac.
 
 `cmake .. -DEIGEN3_INCLUDE_DIR=/usr/local/include/eigen3/ -DENABLE_CPP_EXAMPLES=ON -DENABLE_SWIG=ON -DSCALA_VERSION=2.12.4`
 
@@ -170,13 +171,13 @@ The *eigen* vector library and *dynet* "Dynamic Neural Network Toolkit" are dist
    ```
    echo -e "\njavaOptions in Test ++= Seq(\"-Xms1G\", \"-XX:+CMSClassUnloadingEnabled\", \"-XX:+UseConcMarkSweepGC\")" >> contrib/swig/build.sbt
    ```
-1. There is one source file, `dynet_swig.i`, that contains a command that Windows will not heed.  For the sake of compatability, the line should be changed for all platforms.  The old line looks like<br>
+1. <a id="linuxswig">There</a> is one source file, `dynet_swig.i`, that contains a command that Windows will not heed.  For the sake of compatability, the line should be changed for all platforms.  The old line looks like<br>
 `File tempFile = File.createTempFile("dynet", "");`<br>
 and the new line should be<br>
 `File tempFile = File.createTempFile("dynet", ".dll");`<br>
-This can be accomplished with a text editor, of course, or with the following commands:<br>
+This can be accomplished with a text editor, of course, or with the command<br>
     ```
-    sed
+    sed -i 's/createTempFile("dynet", ""/createTempFile("dynet", ".dll"/' contrib/swig/dynet_swig.i
     ```
 
 ### Build
