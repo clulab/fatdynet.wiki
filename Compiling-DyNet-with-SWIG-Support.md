@@ -109,6 +109,10 @@ These instructions are written with Ubuntu 18.04 in mind, but notes are being ad
                     - dynet
                       - examples
                         - XorScala.class
+  - contrib
+    - swig
+      - build.sbt
+      - dynet_swig.i
 ```
 ### Tool
 
@@ -166,6 +170,14 @@ The *eigen* vector library and *dynet* "Dynamic Neural Network Toolkit" are dist
    ```
    echo -e "\njavaOptions in Test ++= Seq(\"-Xms1G\", \"-XX:+CMSClassUnloadingEnabled\", \"-XX:+UseConcMarkSweepGC\")" >> contrib/swig/build.sbt
    ```
+1. There is one source file, `dynet_swig.i`, that contains a command that Windows will not heed.  For the sake of compatability, the line should be changed for all platforms.  The old line looks like<br>
+`File tempFile = File.createTempFile("dynet", "");`<br>
+and the new line should be<br>
+`File tempFile = File.createTempFile("dynet", ".dll");`<br>
+This can be accomplished with a text editor, of course, or with the following commands:<br>
+    ```
+    sed
+    ```
 
 ### Build
 
@@ -263,6 +275,9 @@ The Windows edition of DyNet is the least tested of the platforms and not all co
     - dynet
       - build
         - dynet.sln
+      - contrib
+        - swig
+          - dynet_swig.i
 - eigen-eigen-b2e267dc99d4
   - eigen-eigen-b2e267dc99d4
     - Eigen
@@ -288,6 +303,13 @@ Download it and install into the directory structure shown above.
 1. *dynet* itself is available from<br>
 `https://github.com/clab/dynet/archive/2.1.zip`<br>
 Again download and unzip to match the structure above.
+1. As with the Macintosh and Linux versions, some changes to the code are required.  The first change is to a file that will affect compatability with the Macintosh and Linux versions, so this change should probably be made for all platforms.  In file `dynet_swig.i`, the line<br>
+`File tempFile = File.createTempFile("dynet", "");`<br>
+should be changed to
+`File tempFile = File.createTempFile("dynet", ".dll");`<br>
+as can be performed with any reasonable text editor.
+1. The second change
+
 
 ### Build
 
