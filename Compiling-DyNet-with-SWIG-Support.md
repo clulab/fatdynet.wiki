@@ -310,8 +310,11 @@ should be changed to<br>
 `File tempFile = File.createTempFile("dynet", ".dll");`<br>
 as can be performed with any reasonable text editor.
 1. The next set of changes apply to the same file, but don't adversely affect other platforms.  The change need only be made for Windows, whose Visual Studio seems to be more sensitive to multiply defined functions.  Several duplicates need to be commented out:
-    1. Starting at approximately line 544, the code<br>
+    1. Starting at approximately line 541, the code<br>
         ```
+        // We need two overloaded versions of `max`, but apparently %template
+        // gets unhappy when you use it to overload a function, so we have to define
+        // the `ExpressionVector` version of `max` explicitly.
         %{
         namespace dynet {
         Expression max(const std::vector<Expression>& xs) {
@@ -320,8 +323,11 @@ as can be performed with any reasonable text editor.
         }
         %}
         ```
-        can be commented out like so:
+        can be commented out like so:<br>
         ```
+        // We need two overloaded versions of `max`, but apparently %template
+        // gets unhappy when you use it to overload a function, so we have to define
+        // the `ExpressionVector` version of `max` explicitly.
         // %{
         // namespace dynet {
         // Expression max(const std::vector<Expression>& xs) {
@@ -330,7 +336,46 @@ as can be performed with any reasonable text editor.
         // }
         // %}
         ```
+    1. Similarly, code starting at line 610,<br>
+        ```
+        // Concatenate and ConcatenateCols got changed around, need to implement
+        // explicitly now.
+        %{
+        namespace dynet {
+        inline Expression concatenate_to_batch(const std::vector<Expression>& xs) {
+          return detail::f<ConcatenateToBatch>(xs);
+        };
 
+        inline Expression concatenate_cols(const std::vector<Expression>& xs) {
+          return detail::f<Concatenate>(xs, 1);
+        };
+
+        inline Expression concatenate(const std::vector<Expression>& xs, unsigned d) {
+          return detail::f<Concatenate>(xs, d);
+        };
+        }
+        %}
+        ```
+        can be removed with comments as such:<br>
+        ```
+        // Concatenate and ConcatenateCols got changed around, need to implement
+        // explicitly now.
+        // %{
+        // namespace dynet {
+        // inline Expression concatenate_to_batch(const std::vector<Expression>& xs) {
+        //   return detail::f<ConcatenateToBatch>(xs);
+        // };
+        // 
+        // inline Expression concatenate_cols(const std::vector<Expression>& xs) {
+        //   return detail::f<Concatenate>(xs, 1);
+        // };
+        // 
+        // inline Expression concatenate(const std::vector<Expression>& xs, unsigned d) {
+        //   return detail::f<Concatenate>(xs, d);
+        // };
+        // }
+        // %}
+        ```
 
 ### Build
 
