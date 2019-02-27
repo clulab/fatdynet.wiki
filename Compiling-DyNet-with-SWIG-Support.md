@@ -304,12 +304,32 @@ Download it and install into the directory structure shown above.
 1. *dynet* itself is available from<br>
 `https://github.com/clab/dynet/archive/2.1.zip`<br>
 Again download and unzip to match the structure above.
-1. As with the Macintosh and Linux versions, some changes to the code are required.  The first change is to a file that will affect compatability with the Macintosh and Linux versions, so this change should probably be made for all platforms.  In file `dynet_swig.i`, the line<br>
+1. As with the Macintosh and Linux versions, some changes to the code are required.  The first change is to a file that will affect compatability with the Macintosh and Linux versions, so this change should probably be made for all platforms.  In file `dynet_swig.i` that is shown in the directory structure above, the line<br>
 `File tempFile = File.createTempFile("dynet", "");`<br>
-should be changed to
+should be changed to<br>
 `File tempFile = File.createTempFile("dynet", ".dll");`<br>
 as can be performed with any reasonable text editor.
-1. The second change
+1. The next set of changes apply to the same file, but don't adversely affect other platforms.  The change need only be made for Windows, whose Visual Studio seems to be more sensitive to multiply defined functions.  Several duplicates need to be commented out:
+    1. Starting at approximately line 544, the code<br>
+        ```
+        %{
+        namespace dynet {
+        Expression max(const std::vector<Expression>& xs) {
+          return detail::f<Max, std::vector<Expression>>(xs);
+        };
+        }
+        %}
+        ```
+        can be commented out like so:
+        ```
+        // %{
+        // namespace dynet {
+        // Expression max(const std::vector<Expression>& xs) {
+        //   return detail::f<Max, std::vector<Expression>>(xs);
+        // };
+        // }
+        // %}
+        ```
 
 
 ### Build
