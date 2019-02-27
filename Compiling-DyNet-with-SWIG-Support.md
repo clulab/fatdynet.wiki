@@ -275,15 +275,30 @@ The Windows edition of DyNet is the least tested of the platforms and not all co
   - dynet-2.1
     - dynet
       - build
+        - contrib
+          - swig
+            - Debug
+              - dynet_swig.dll
+            - Release
+              - dynet_swig.dll
         - dynet.sln
+        - examples
+          - Debug
+            - xor.exe
+          - Release
+            - xor.exe
       - contrib
         - swig
           - dynet_swig.i
 - eigen-eigen-b2e267dc99d4
   - eigen-eigen-b2e267dc99d4
     - Eigen
+- swigwin-3.0.12
+  - swigwin-3.0.12
+    - swig.exe
 - dynet-2.1.zip
 - eigen-eigen-b2e267dc99d4.zip
+- swigwin-3.0.12.zip
 ```
 The redundancy is a side-effect of using the default `Extract All...` option when unzipping.
 
@@ -292,6 +307,9 @@ All of the necessary tools can be obtained with a web browser and do not require
 1. `cmake` will be used to generate the Visual Studio project files.  It can be downloaded and installed in the normal way from<br>
 `https://cmake.org/files/v3.12/cmake-3.12.0-win64-x64.msi`<br>
 It is necessary that `cmake` be available from the command line, so be sure that it is added to your `Path`, even if only temporarily.
+1. A pre-build version of `swig` can be downwloaded from<br>
+`https://sourceforge.net/projects/swig/files/swigwin/swigwin-3.0.12/swigwin-3.0.12.zip/download`<br>
+and unzipped into the directory structure shown above.  It is not necessary to adjust the `Path` variable to account for it.
 1. Visual Studio can be downloaded from somewhere near<br>
 `https://visualstudio.microsoft.com/vs/older-downloads/`<br>
 The 2015 version was used for this project.  Visual Studio will not be called from the command line, so it is not necessary to alter the path for it.
@@ -378,8 +396,22 @@ as can be performed with any reasonable text editor.
         ```
 
 ### Build
-
-
+The Windows build begins with a few commands at the prompt which create the files necessary to continue interactively with Visual Studio.
+1. On the command line (`cmd` is recommended over PowerShell for this), create the `build` directory so that it fits into the directory structure shown above and `cd` into it:<br>
+`cd dynet-2.1\dynet-2.1\dynet`<br>
+`mkdir build`<br>
+`cd build`
+1. Issue the `cmake` command to generate the Visual Studio project files.  This assumes that `cmake` is accessible via the `Path` variable.  It is safer to specify the full path to the *eigen* files starting with the drive letter, but use forward slashes (/) instead of backward (\).  Adjust the following command for your directory structure and then execute:
+```
+cmake .. -DEIGEN3_INCLUDE_DIR=D:/Users/you/Projects/dynet/eigen-eigen-b2e267dc99d4/eigen-eigen-b2e267dc99d4 -DENABLE_CPP_EXAMPLES=ON -DENABLE_SWIG=ON -G"Visual Studio 14 2015 Win64"
+```
+Successful execution should end in a message similar to
+```
+-- Build files have been written to: D:/Users/you/Projects/dynet/dynet-2.1/dynet-2.1/build
+```
+1. Next start Visual Studio and open the solution file `dynet.sln`, perhaps by double clicking on it.
+1. You may want to set the Solution Configuration to `Release` instead of `Debug`.
+1. The `dynet` project is the target here, so ignore others like `ZERO_CHECK`, `ALL_BUILD`, and `INSTALL`.  Instead, right click on the `dynet` project and choose `build`.
 
 ### Test
 ### Update
