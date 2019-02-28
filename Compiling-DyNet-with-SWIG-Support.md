@@ -303,6 +303,7 @@ The Windows edition of DyNet is the least tested of the platforms and not all co
 The redundancy is a side-effect of using the default `Extract All...` option when unzipping.
 
 ### Tool
+
 All of the necessary tools can be obtained with a web browser and do not require separate download programs.  Since only a partial build is performed, none of the Java, Scala, or `sbt` tools needs to be installed.
 1. `cmake` will be used to generate the Visual Studio project files.  It can be downloaded and installed in the normal way from<br>
 `https://cmake.org/files/v3.12/cmake-3.12.0-win64-x64.msi`<br>
@@ -313,9 +314,12 @@ and unzipped into the directory structure shown above.  It is not necessary to a
 1. Visual Studio can be downloaded from somewhere near<br>
 `https://visualstudio.microsoft.com/vs/older-downloads/`<br>
 The 2015 version was used for this project.  Visual Studio will not be called from the command line, so it is not necessary to alter the path for it.
+1. Java will be needed.  It can be downloaded from `https://www.java.com/en/download/` and installed interactively.  It may be difficult to match the exact version used to build *fatdynet*, but any Version 8 should be compatible.
+1. Neither `scala` nor `sbt` are needed for this abbreviated build, since they only create files that are available from builds on the other platforms.  They are only needed to make use of *fatdynet* after it has been built.
 
 ### Code
-Similarly, the code can be downloaded without specialized programs.
+
+As with many of the tools, the code can be downloaded without specialized programs.
 1. The preferred release of *eigen* is found at<br>
 `https://bitbucket.org/eigen/eigen/get/b2e267d.zip`<br>
 Download it and install into the directory structure shown above.
@@ -396,6 +400,7 @@ as can be performed with any reasonable text editor.
         ```
 
 ### Build
+
 The Windows build begins with a few commands at the prompt which create the files necessary to continue interactively with Visual Studio.
 1. On the command line (`cmd` is recommended over PowerShell for this), create the `build` directory so that it fits into the directory structure shown above and `cd` into it:<br>
 `cd dynet-2.1\dynet-2.1\dynet`<br>
