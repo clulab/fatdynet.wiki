@@ -403,7 +403,7 @@ The Windows build begins with a few commands at the prompt which create the file
 `cd build`
 1. Issue the `cmake` command to generate the Visual Studio project files.  This assumes that `cmake` is accessible via the `Path` variable.  It is safer to specify the full path to the *eigen* files starting with the drive letter, but use forward slashes (/) instead of backward (\).  Adjust the following command for your directory structure and then execute:
 ```
-cmake .. -DEIGEN3_INCLUDE_DIR=D:/Users/you/Projects/dynet/eigen-eigen-b2e267dc99d4/eigen-eigen-b2e267dc99d4 -DENABLE_CPP_EXAMPLES=ON -DENABLE_SWIG=ON -G"Visual Studio 14 2015 Win64"
+cmake .. -DSWIG_EXECUTABLE=D:/Users/kwa/Documents/MyData/Projects/dynetagain/swigwin-3.0.12/swigwin-3.0.12/swig.exe -DSWIG_DIR=D:/Users/kwa/Documents/MyData/Projects/dynetagain/swigwin-3.0.12/swigwin-3.0.12 -DEIGEN3_INCLUDE_DIR=D:/Users/kwa/Documents/MyData/Projects/dynetagain/eigen-eigen-b2e267dc99d4/eigen-eigen-b2e267dc99d4 -DENABLE_CPP_EXAMPLES=ON -DENABLE_SWIG=ON -G"Visual Studio 14 2015 Win64"
 ```
 Successful execution should end in a message similar to
 ```
@@ -411,7 +411,30 @@ Successful execution should end in a message similar to
 ```
 1. Next start Visual Studio and open the solution file `dynet.sln`, perhaps by double clicking on it.
 1. You may want to set the Solution Configuration to `Release` instead of `Debug`.
-1. The `dynet` project is the target here, so ignore others like `ZERO_CHECK`, `ALL_BUILD`, and `INSTALL`.  Instead, right click on the `dynet` project and choose `build`.
+1. The `dynet_swig` project is the target here, so ignore others like `ZERO_CHECK`, `ALL_BUILD`, and `INSTALL`.  Instead, right click on the `dynet_swig` project and choose `build`.  The result of a successful build is the file `dynet_swig.dll`, which is needed for *fatdynet*.1.  The file needs to be combined with other Java and Scala files in this *fatdynet* project before it can be reasonably tested on Windows, because some of the other Visual Studio projects do not build properly.
 
 ### Test
+
+You may want to build the `xor` project as well, because it results in an executable file which will test C++ execution of *dynet* code.  Right click on the project in Visual Studio and choose `Build`.  Find the resulting `xor.exe`, execute from the command line, and inspect the output.  It should look something like
+```
+[dynet] random seed: 298588161
+[dynet] allocating memory: 512MB
+[dynet] memory allocation done.
+digraph G {
+  rankdir=LR;
+  nodesep=.05;
+  N0 [label="v0 = parameters({8,2}) @ 000002B0380DD050"];
+  N1 [label="v1 = parameters({8}) @ 000002B0380DD190"];
+  N2 [label="v2 = parameters({1,8}) @ 000002B0380DD2D0"];
+  N3 [label="v3 = parameters({1}) @ 000002B0380DD410"];
+...
+E = 1.95219e-08
+E = 7.85351e-09
+E = 3.15605e-09
+E = 1.27642e-09
+E = 5.14582e-10
+```
+
 ### Update
+
+The Scala code is not generated for Windows, so there is no need to perform the additional steps.  Borrow the Java and Scala files that result from builds on the other platforms.
