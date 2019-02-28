@@ -300,32 +300,22 @@ The Windows edition of DyNet is the least tested of the platforms and not all co
 - eigen-eigen-b2e267dc99d4.zip
 - swigwin-3.0.12.zip
 ```
-The redundancy is a side-effect of using the default `Extract All...` option when unzipping.
+The redundant directories are a side-effect of using the default `Extract All...` option when unzipping.
 
 ### Tool
 
-All of the necessary tools can be obtained with a web browser and do not require separate download programs.  Since only a partial build is performed, none of the Java, Scala, or `sbt` tools needs to be installed.
-1. `cmake` will be used to generate the Visual Studio project files.  It can be downloaded and installed in the normal way from<br>
-`https://cmake.org/files/v3.12/cmake-3.12.0-win64-x64.msi`<br>
-It is necessary that `cmake` be available from the command line, so be sure that it is added to your `Path`, even if only temporarily.
-1. A pre-build version of `swig` can be downwloaded from<br>
-`https://sourceforge.net/projects/swig/files/swigwin/swigwin-3.0.12/swigwin-3.0.12.zip/download`<br>
-and unzipped into the directory structure shown above.  It is not necessary to adjust the `Path` variable to account for it.
-1. Visual Studio can be downloaded from somewhere near<br>
-`https://visualstudio.microsoft.com/vs/older-downloads/`<br>
-The 2015 version was used for this project.  Visual Studio will not be called from the command line, so it is not necessary to alter the path for it.
+All of the necessary tools can be obtained with a web browser and do not require separate download programs.  Since only a partial build is performed, neither the `scala` nor `sbt` tools needs to be installed.
+1. `cmake` will be used to generate the Visual Studio project files.  It can be downloaded and installed in the normal way from `https://cmake.org/files/v3.12/cmake-3.12.0-win64-x64.msi`.  It is necessary that `cmake` be available from the command line, so be sure that it is added to your `Path`, if only temporarily.
+1. A pre-build version of `swig` can be downwloaded from `https://sourceforge.net/projects/swig/files/swigwin/swigwin-3.0.12/swigwin-3.0.12.zip/download` and unzipped into the directory structure shown above.  It is not necessary to adjust the `Path` variable to account for it.
+1. Visual Studio can be downloaded from somewhere near `https://visualstudio.microsoft.com/vs/older-downloads/`.  The 2015 version was used for this project.  Visual Studio will not be called from the command line, so it is not necessary to alter the path for it.
 1. Java will be needed.  It can be downloaded from `https://www.java.com/en/download/` and installed interactively.  It may be difficult to match the exact version used to build *fatdynet*, but any Version 8 should be compatible.
 1. Neither `scala` nor `sbt` are needed for this abbreviated build, since they only create files that are available from builds on the other platforms.  They are only needed to make use of *fatdynet* after it has been built.
 
 ### Code
 
 As with many of the tools, the code can be downloaded without specialized programs.
-1. The preferred release of *eigen* is found at<br>
-`https://bitbucket.org/eigen/eigen/get/b2e267d.zip`<br>
-Download it and install into the directory structure shown above.
-1. *dynet* itself is available from<br>
-`https://github.com/clab/dynet/archive/2.1.zip`<br>
-Again download and unzip to match the structure above.
+1. The preferred release of *eigen* is found at `https://bitbucket.org/eigen/eigen/get/b2e267d.zip`.  Download it and install into the directory structure shown above.
+1. *dynet* itself is available from `https://github.com/clab/dynet/archive/2.1.zip`.  Again download and unzip to match the structure above.
 1. As with the Macintosh and Linux versions, some changes to the code are required.  The first change is to a file that will affect compatability with the Macintosh and Linux versions, so this change should probably be made for all platforms.  In file `dynet_swig.i` that is shown in the directory structure above, the line<br>
 `File tempFile = File.createTempFile("dynet", "");`<br>
 should be changed to<br>
@@ -406,9 +396,9 @@ The Windows build begins with a few commands at the prompt which create the file
 `cd dynet-2.1\dynet-2.1\dynet`<br>
 `mkdir build`<br>
 `cd build`
-1. Issue the `cmake` command to generate the Visual Studio project files.  This assumes that `cmake` is accessible via the `Path` variable.  It is safer to specify the full path to the *eigen* files starting with the drive letter, but use forward slashes (/) instead of backward (\).  Adjust the following command for your directory structure and then execute:
+1. Issue the `cmake` command to generate the Visual Studio project files.  This assumes that `cmake` is accessible via the `Path` variable.  It is safer to specify the full path to the *eigen* files starting with the drive letter, but use forward slashes (/) instead of backward (\\).  Adjust the following command for your directory structure and then execute:
 ```
-cmake .. -DSWIG_EXECUTABLE=D:/Users/kwa/Documents/MyData/Projects/dynetagain/swigwin-3.0.12/swigwin-3.0.12/swig.exe -DSWIG_DIR=D:/Users/kwa/Documents/MyData/Projects/dynetagain/swigwin-3.0.12/swigwin-3.0.12 -DEIGEN3_INCLUDE_DIR=D:/Users/kwa/Documents/MyData/Projects/dynetagain/eigen-eigen-b2e267dc99d4/eigen-eigen-b2e267dc99d4 -DENABLE_CPP_EXAMPLES=ON -DENABLE_SWIG=ON -G"Visual Studio 14 2015 Win64"
+cmake .. -DSWIG_EXECUTABLE=D:/Users/you/Projects/dynet/swigwin-3.0.12/swigwin-3.0.12/swig.exe -DSWIG_DIR=D:/Users/you/Projects/dynet/swigwin-3.0.12/swigwin-3.0.12 -DEIGEN3_INCLUDE_DIR=D:/Users/you/Projects/dynet/eigen-eigen-b2e267dc99d4/eigen-eigen-b2e267dc99d4 -DENABLE_CPP_EXAMPLES=ON -DENABLE_SWIG=ON -G"Visual Studio 14 2015 Win64"
 ```
 Successful execution should end in a message similar to
 ```
@@ -416,7 +406,7 @@ Successful execution should end in a message similar to
 ```
 1. Next start Visual Studio and open the solution file `dynet.sln`, perhaps by double clicking on it.
 1. You may want to set the Solution Configuration to `Release` instead of `Debug`.
-1. The `dynet_swig` project is the target here, so ignore others like `ZERO_CHECK`, `ALL_BUILD`, and `INSTALL`.  Instead, right click on the `dynet_swig` project and choose `build`.  The result of a successful build is the file `dynet_swig.dll`, which is needed for *fatdynet*.1.  The file needs to be combined with other Java and Scala files in this *fatdynet* project before it can be reasonably tested on Windows, because some of the other Visual Studio projects do not build properly.
+1. The `dynet_swig` project is the target here, so ignore others like `ZERO_CHECK`, `ALL_BUILD`, and `INSTALL`.  Instead, right click on the `dynet_swig` project and choose `build`.  The result of a successful build is the file `dynet_swig.dll`, which is needed for *fatdynet*.  The file needs to be combined with other Java and Scala files in this *fatdynet* project before it can be reasonably exercised on Windows, because some of the other Visual Studio projects do not build properly.
 
 ### Test
 
