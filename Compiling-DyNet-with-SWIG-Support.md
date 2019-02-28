@@ -121,13 +121,13 @@ You may not have pre-installed all the tools required for the procedure.  Depend
 
 1. "Essential build tools" are miscellaneous utility programs that yet other programs expect to have already been installed.  To avoid surprises, double check:<br>
 `sudo apt-get install build-essential`
-1. `hg` (mercurial) is used only to fetch the source code to the *eigen* vector library which *dynet* depends on.<br>
+1. `hg` (mercurial) is used only to fetch the source code to the Eigen vector library which DyNet depends on.<br>
 `sudo apt-get install mercurial`
-1. `git` is used to fetch the source code for *dynet*.<br>
+1. `git` is used to fetch the source code for DyNet.<br>
 `sudo apt-get install git-core`
-1. `cmake` is used by *dynet* to build its Makefile.<br>
+1. `cmake` is used by DyNet to build its Makefile.<br>
 `sudo apt-get install cmake`
-1. `swig` eventually creates the `scala` interface for *dynet*.  Version 3.0.11+ is required.
+1. `swig` eventually creates the `scala` interface for DyNet.  Version 3.0.11+ is required.
     1. For Ubuntu 18.04, the standard version suffices.<br>
     `sudo apt-get install swig`
     1. For earlier versions of Ubuntu (like 16.04 or 14.04), the standard version is too old and an alternative procedure is required.
@@ -159,15 +159,15 @@ You may not have pre-installed all the tools required for the procedure.  Depend
 
 ### Code
 
-The *eigen* vector library and *dynet* "Dynamic Neural Network Toolkit" are distributed in source form and must be downloaded before they can be built.  These files will be written locally to the current directory, so `cd` to a good place first.
+The Eigen vector library and DyNet "Dynamic Neural Network Toolkit" are distributed in source form and must be downloaded before they can be built.  These files will be written locally to the current directory, so `cd` to a good place first.
 
-1. *eigen* is retrieved with `hg` (mercurial) and will be automatically saved to a newly created `eigen` directory.<br>
+1. Eigen is retrieved with `hg` (mercurial) and will be automatically saved to a newly created `eigen` directory.<br>
 `hg clone https://bitbucket.org/eigen/eigen/ -r d9d3e80`
-1. *dynet* is similarly retrieved with `git` and will be automatically saved to a newly created `dynet` directory.<br>
+1. DyNet is similarly retrieved with `git` and will be automatically saved to a newly created `dynet` directory.<br>
 `git clone https://github.com/clab/dynet.git`<br>
 `cd dynet`<br>
 `git checkout f1b365f`
-1. A single line needs to be appended to one of the *dynet* files, which can be done with the `echo` command.  This has to end up on a single line, but it is otherwise a good job for copy and paste.
+1. A single line needs to be appended to one of the DyNet files, which can be done with the `echo` command.  This has to end up on a single line, but it is otherwise a good job for copy and paste.
    ```
    echo -e "\njavaOptions in Test ++= Seq(\"-Xms1G\", \"-XX:+CMSClassUnloadingEnabled\", \"-XX:+UseConcMarkSweepGC\")" >> contrib/swig/build.sbt
    ```
@@ -206,9 +206,9 @@ make
 
 The build should have resulted in several files having been placed in `contrib/swig`:
 
-* `dynet_swigJNI_dylib.jar` which contains the compiled *dynet* library
-* `dynet_swigJNI.jar` which contains the `java` interface to *dynet*
-* `dynet_swigJNI_scala_2.11.jar` (version number may differ) which contains the `scala` interface to *dynet*
+* `dynet_swigJNI_dylib.jar` which contains the compiled DyNet library
+* `dynet_swigJNI.jar` which contains the `java` interface to DyNet
+* `dynet_swigJNI_scala_2.11.jar` (version number may differ) which contains the `scala` interface to DyNet
 
 A test program is available to check the build.
 ```
@@ -314,8 +314,8 @@ All of the necessary tools can be obtained with a web browser and do not require
 ### Code
 
 As with many of the tools, the code can be downloaded without specialized programs.
-1. The preferred release of *eigen* is found at `https://bitbucket.org/eigen/eigen/get/b2e267d.zip`.  Download it and install into the directory structure shown above.
-1. *dynet* itself is available from `https://github.com/clab/dynet/archive/2.1.zip`.  Again download and unzip to match the structure above.
+1. The preferred release of Eigen is found at `https://bitbucket.org/eigen/eigen/get/b2e267d.zip`.  Download it and install into the directory structure shown above.
+1. DyNet itself is available from `https://github.com/clab/dynet/archive/2.1.zip`.  Again download and unzip to match the structure above.
 1. As with the Macintosh and Linux versions, some changes to the code are required.  The first change is to a file that will affect compatability with the Macintosh and Linux versions, so this change should probably be made for all platforms.  In file `dynet_swig.i` that is shown in the directory structure above, the line<br>
 `File tempFile = File.createTempFile("dynet", "");`<br>
 should be changed to<br>
@@ -396,7 +396,7 @@ The Windows build begins with a few commands at the prompt which create the file
 `cd dynet-2.1\dynet-2.1\dynet`<br>
 `mkdir build`<br>
 `cd build`
-1. Issue the `cmake` command to generate the Visual Studio project files.  This assumes that `cmake` is accessible via the `Path` variable.  It is safer to specify the full path to the *eigen* files starting with the drive letter, but use forward slashes (/) instead of backward (\\).  Adjust the following command for your directory structure and then execute:
+1. Issue the `cmake` command to generate the Visual Studio project files.  This assumes that `cmake` is accessible via the `Path` variable.  It is safer to specify the full path to the Eigen files starting with the drive letter, but use forward slashes (/) instead of backward (\\).  Adjust the following command for your directory structure and then execute:
 ```
 cmake .. -DSWIG_EXECUTABLE=D:/Users/you/Projects/dynet/swigwin-3.0.12/swigwin-3.0.12/swig.exe -DSWIG_DIR=D:/Users/you/Projects/dynet/swigwin-3.0.12/swigwin-3.0.12 -DEIGEN3_INCLUDE_DIR=D:/Users/you/Projects/dynet/eigen-eigen-b2e267dc99d4/eigen-eigen-b2e267dc99d4 -DENABLE_CPP_EXAMPLES=ON -DENABLE_SWIG=ON -G"Visual Studio 14 2015 Win64"
 ```
@@ -410,7 +410,7 @@ Successful execution should end in a message similar to
 
 ### Test
 
-You may want to build the `xor` project as well, because it results in an executable file which will test C++ execution of *dynet* code.  Right click on the project in Visual Studio and choose `Build`.  Find the resulting `xor.exe`, execute from the command line, and inspect the output.  It should look something like
+You may want to build the `xor` project as well, because it results in an executable file which will test C++ execution of DyNet code.  Right click on the project in Visual Studio and choose `Build`.  Find the resulting `xor.exe`, execute from the command line, and inspect the output.  It should look something like
 ```
 [dynet] random seed: 298588161
 [dynet] allocating memory: 512MB
