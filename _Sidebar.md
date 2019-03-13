@@ -1,8 +1,8 @@
-# My menu
+# Table of Contents
 * [Home][home]
-* [Technical documentation][techdocs]
-* [User manual][usermanual]
+* [Compiling DyNet with SWIG Support][compiling]
+* [Building the Fat JAR][building]
 
-[home]: https://github.com/myproject/wiki/Home
-[techdocs]: https://github.com/myproject/wiki/Technical-documentation
-[usermanual]: https://github.com/myproject/wiki/User-manual
+[home]: https://github.com/clulab/fatdynet/wiki
+[compiling]: https://github.com/clulab/fatdynet/wiki/Compiling-DyNet-with-SWIG-Support
+[building]: https://github.com/clulab/fatdynet/wiki/Building-the-Fat-JAR
