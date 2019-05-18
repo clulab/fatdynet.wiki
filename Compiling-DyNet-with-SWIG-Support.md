@@ -188,7 +188,7 @@ mkdir build
 cd build
 cmake .. -DSCALA_VERSION=2.11.11 -DEIGEN3_INCLUDE_DIR=../../eigen -DENABLE_CPP_EXAMPLES=ON -DENABLE_SWIG=ON 
 ```
-If you are using an earlier version and get an error message, try changing `../../eigen` to just `../eigen`.
+If you are using an earlier version of Linux and get an error message, try changing `../../eigen` to just `../eigen`.
 
 This should result in a `Makefile` having been placed in the current directory.  For this next step, you need to know the number of cores your machine has.  Don't be surprised if this step shows many compiler warnings, but hopefully no errors.
 ```
