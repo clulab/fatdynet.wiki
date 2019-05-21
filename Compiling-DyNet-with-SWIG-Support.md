@@ -94,26 +94,28 @@ These instructions are written with Ubuntu 18.04 in mind, but notes are being ad
     - configure
 - eigen
 - dynet
-   - build
-      - dynet
-        - libdynet.so
-      - contrib
-        - swig
-          - dynet_swigJNI.jar
-          - dynet_swigJNI_dylib.jar
-          - dynet_swigJNI_scala_2.11.jar
-          - target
-            - scala-2.11
-              - classes
-                - edu
-                  - cmu
-                    - dynet
-                      - examples
-                        - XorScala.class
+  - build
+    - dynet
+      - libdynet.so
+    - contrib
+      - swig
+        - dynet_swigJNI.jar
+        - dynet_swigJNI_dylib.jar
+        - dynet_swigJNI_scala_2.11.jar
+        - target
+          - scala-2.11
+            - classes
+              - edu
+                - cmu
+                  - dynet
+                    - examples
+                      - XorScala.class
   - contrib
     - swig
       - build.sbt
       - dynet_swig.i
+  - dynet
+    - io.cc
 ```
 ### Tool
 
@@ -178,6 +180,18 @@ and the new line should be<br>
 This can be accomplished with a text editor, of course, or with the command<br>
     ```
     sed -i 's/createTempFile("dynet", ""/createTempFile("dynet", ".dll"/' contrib/swig/dynet_swig.i
+    ```
+1. Versions of *fatdynet* starting with 0.2.2 include a correction to the code in `io.cc`.  The lines
+    ```cpp
+    size_t strsize = p.dim.size() * (FLOAT32_PRECISION + FLOAT32_EXPONENT + 6) + 1;
+    ...
+    size_t strsize = p.all_dim.size() * (FLOAT32_PRECISION + 8) + 1;
+    ```
+    should be changed to
+    ```cpp
+    size_t strsize = static_cast<size_t>(p.dim.size()) * (FLOAT32_PRECISION + FLOAT32_EXPONENT + 6) + 1;
+    ...
+    size_t strsize = static_cast<size_t>(p.all_dim.size()) * (FLOAT32_PRECISION + 8) + 1;
     ```
 
 ### Build
