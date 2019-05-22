@@ -306,6 +306,8 @@ The Windows edition of DyNet is the least tested of the platforms and not all co
       - contrib
         - swig
           - dynet_swig.i
+      - dynet
+        - io.cc
 - eigen-eigen-b2e267dc99d4
   - eigen-eigen-b2e267dc99d4
     - Eigen
@@ -404,6 +406,18 @@ as can be performed with any reasonable text editor.
         // }
         // %}
         ```
+1. One bug fix has been included with *fatdynet* versions 0.2.2 and higher.  Two lines in `io.cc`
+    ```cpp
+    size_t strsize = p.dim.size() * (FLOAT32_PRECISION + FLOAT32_EXPONENT + 6) + 1;
+    ...
+    size_t strsize = p.all_dim.size() * (FLOAT32_PRECISION + 8) + 1;
+    ```
+    should be changed to
+    ```cpp
+    size_t strsize = static_cast<size_t>(p.dim.size()) * (FLOAT32_PRECISION + FLOAT32_EXPONENT + 6) + 1;
+    ...
+    size_t strsize = static_cast<size_t>(p.all_dim.size()) * (FLOAT32_PRECISION + 8) + 1;
+   ```
 
 ### Build
 
