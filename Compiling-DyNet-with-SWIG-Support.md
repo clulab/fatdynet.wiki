@@ -39,7 +39,9 @@ OPTIONAL, if you choose to use a stable tag:
 Before running the commands below:
 * Make sure that you use `sbt` version `1.1.x`. sbt version `0.x` doesn't work.
 * Open `../contrib/swig/build.sbt`, and add the `javaOptions` line discussed in [this issue](https://github.com/clab/dynet/issues/1416).
-* If your goal to produce Java files that are also compatible with Windows, one line of `../contrib/swig/dynet_swig.i` needs to be modified.  The Linux <a href="#user-content-linuxswig">instructions</a> below explain a procedure that can be used on a Mac.
+* If your goal to produce Java files that are also compatible with Windows, modify one line of `../contrib/swig/dynet_swig.i`.  The Linux <a href="#user-content-linuxswig">instructions</a> below explain a procedure that can be used on a Mac.
+* Correct one bug in the code, which has been done for you in *fatdynet* versions 0.2.2 and above.  Again,
+the Linux <a href="#user-content-linuxoverflow"> instructions</a> can be used for Mac.
 
 `cmake .. -DEIGEN3_INCLUDE_DIR=/usr/local/include/eigen3/ -DENABLE_CPP_EXAMPLES=ON -DENABLE_SWIG=ON -DSCALA_VERSION=2.12.4`
 
@@ -181,7 +183,7 @@ This can be accomplished with a text editor, of course, or with the command<br>
     ```
     sed -i 's/createTempFile("dynet", ""/createTempFile("dynet", ".dll"/' contrib/swig/dynet_swig.i
     ```
-1. Versions of *fatdynet* starting with 0.2.2 include a correction to the code in `io.cc`.  The lines
+1. <a id="linuxoverflow">Versions</a> of *fatdynet* starting with 0.2.2 include a correction to the code in `io.cc`.  The lines
     ```cpp
     size_t strsize = p.dim.size() * (FLOAT32_PRECISION + FLOAT32_EXPONENT + 6) + 1;
     ...
