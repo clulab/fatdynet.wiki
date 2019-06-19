@@ -70,8 +70,8 @@ The diagram below shows the directory structure of the *fatdynet* project and ex
                 - * all come from dynet/build/contrib/swig/java/src/edu/cmu/dynet
       - resources
         - dynet_swig.dll comes from dynet/build/contrib/swig/Release/dynet_swig.dll on Windows
-        - libdynet_swig.jnilib comes from dynet/build/dynet/libdynet_swig.jnilib on Mac
-        - libdynet_swig.so comes from dynet/build/dynet/libdynet_swig.so on Linux
+        - libdynet_swig.jnilib comes from dynet/build/contrib/swig/libdynet_swig.jnilib on Mac
+        - libdynet_swig.so comes from dynet/build/contrib/swig/libdynet_swig.so on Linux
       - scala
         - edu
           - cmu
