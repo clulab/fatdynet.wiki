@@ -170,7 +170,7 @@ The Eigen vector library and DyNet "Dynamic Neural Network Toolkit" are distribu
 1. DyNet is similarly retrieved with `git` and will be automatically saved to a newly created `dynet` directory.<br>
 `git clone https://github.com/clab/dynet.git`<br>
 `cd dynet`<br>
-`git checkout f1b365f`
+`git checkout tags/2.1`
 1. A single line needs to be appended to one of the DyNet files, which can be done with the `echo` command.  This has to end up on a single line, but it is otherwise a good job for copy and paste.
    ```
    echo -e "\njavaOptions in Test ++= Seq(\"-Xms1G\", \"-XX:+CMSClassUnloadingEnabled\", \"-XX:+UseConcMarkSweepGC\")" >> contrib/swig/build.sbt
