@@ -166,7 +166,7 @@ You may not have pre-installed all the tools required for the procedure.  Depend
 The Eigen vector library and DyNet "Dynamic Neural Network Toolkit" are distributed in source form and must be downloaded before they can be built.  These files will be written locally to the current directory, so `cd` to a good place first.
 
 1. Eigen is retrieved with `hg` (mercurial) and will be automatically saved to a newly created `eigen` directory.<br>
-`hg clone https://bitbucket.org/eigen/eigen/ -r d9d3e80`
+`hg clone https://bitbucket.org/eigen/eigen/ -r b2e267d`
 1. DyNet is similarly retrieved with `git` and will be automatically saved to a newly created `dynet` directory.<br>
 `git clone https://github.com/clab/dynet.git`<br>
 `cd dynet`<br>
