@@ -16,7 +16,15 @@ For the preparation of the DyNet libraries that are included in this repository,
 
 `brew install cmake hg`
 
+To get the very latest version of `eigen` use this command:
+
 `brew install --HEAD eigen`
+
+Alternatively, to get an "approved" version, use this command:
+
+`hg clone https://bitbucket.org/eigen/eigen/ -r b2e267d`
+
+Continue with
 
 `brew install swig`
 
@@ -42,6 +50,7 @@ Before running the commands below:
 * If your goal to produce Java files that are also compatible with Windows, modify one line of `../contrib/swig/dynet_swig.i`.  The Linux <a href="#user-content-linuxswig">instructions</a> below explain a procedure that can be used on a Mac.
 * Correct one bug in the code, which has been done for you in *fatdynet* versions 0.2.2 and above.  Again,
 the Linux <a href="#user-content-linuxoverflow"> instructions</a> can be used for Mac.
+* If you installed the `--HEAD` version of `eigen`, use the installation directory that `brew` used in the following command.  Otherwise, change the example to specify the directory that `hg` used.
 
 `cmake .. -DEIGEN3_INCLUDE_DIR=/usr/local/include/eigen3/ -DENABLE_CPP_EXAMPLES=ON -DENABLE_SWIG=ON -DSCALA_VERSION=2.12.4`
 
