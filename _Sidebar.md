@@ -1,3 +1,3 @@
 # Table of Contents
-1. [Compiling DyNet with SWIG Support](./Compiling-DyNet-with-SWIG-Support)
+1. [Compiling DyNet with SWIG Support for Java/Scala](./Compiling-DyNet-with-SWIG-Support)
 1. [Building the Fat JAR](./Building-the-Fat-JAR)
