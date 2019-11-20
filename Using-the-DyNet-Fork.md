@@ -5,3 +5,4 @@ incorporated into the fork and in some cases propagated back to the original pro
 been included in a release.  It is therefore recommended that people interested in compiling *DyNet* for use in a
 *fatdynet* way make use of this forked version.
 
+Updated instructions are forthcoming...
