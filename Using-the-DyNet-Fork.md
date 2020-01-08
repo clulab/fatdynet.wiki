@@ -6,3 +6,9 @@ been included in a release.  It is therefore recommended that people interested 
 *fatdynet* way make use of this forked version.
 
 Updated instructions are forthcoming...
+
+The most important step is to add
+```
+-DENABLE_ZIP=ON -DENABLE_NONNATIVE=ON -DENABLE_RELOCATABLE=ON
+```
+to the cmake command that is otherwise used.
