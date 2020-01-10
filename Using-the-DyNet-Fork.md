@@ -7,8 +7,5 @@ been included in a release.  It is therefore recommended that people interested 
 
 Updated instructions are forthcoming...
 
-The most important step is to add
-```
--DENABLE_ZIP=ON -DENABLE_NONNATIVE=ON -DENABLE_RELOCATABLE=ON
-```
-to the cmake command that is otherwise used.
+Be sure to see files in the build directory for arguments to the `cmake` command and for relinking.
+
