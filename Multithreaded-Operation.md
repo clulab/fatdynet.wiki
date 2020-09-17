@@ -1,6 +1,6 @@
 ## Abstract
 
-An [alpha version](https://github.com/clulab/fatdynet/tree/kwalcock-threaded) of this project with multithreading capability is available.  The information in the following sections may be critical to making sense of it.
+Versions 0.2.6 of this project and higher support multithreading.  The information in the following sections may be critical to making sense of it.
 
 ## Introduction
 DyNet is designed for single-threaded operation.  This can be observed from messages such as
@@ -8,13 +8,13 @@ DyNet is designed for single-threaded operation.  This can be observed from mess
 * "WARNING: Attempting to initialize dynet twice. Ignoring duplicate initialization." and
 * "Memory allocator assumes only a single ComputationGraph at a time."
 
-Internally, DyNet is implemented with several mutable global variables and singleton objects in either the C++ layer or Java and Scala layers built on top of it.  Together, these make it difficult or impossible to train multiple models at the same time or to run mutiple inputs (e.g., sentences) through a single model in parallel.
+Internally, DyNet is implemented with several mutable global variables and singleton objects in either the C++ layer or Java and Scala layers built on top of it.  Together, these make it difficult or impossible to train multiple models at the same time or to run multiple inputs (e.g., sentences) through a single model in parallel.
 
 That is, unless DyNet was to be modified to make such things possible, and that is exactly what has been done.  By "such things" is not meant any such thing, but one specific thing which is the forward pass operation needed for inference.  Again, this is not the training phase but rather the testing phase of operation.  It can be used when there is a large set of data that needs to be classified or whatever else the neural network has been trained to do.
 
 ## Configuration
 
-Standard operation of DyNet should not be affected by any of the changes made.  To access the extended functionality, one needs to include two arguments with the initialization: `forward-only` and `dynamic-mem`.  The first argument is one already known to DyNet and is specified as an integer (0 or usually 1) while the second is a newcomer specified as a boolean.  In the Scala implementation which is the focus of this documentation, initialization code might look like this taken from the [Xor](https://github.com/clulab/fatdynet/blob/0307d428eedaa8aa32aacaecf08add43f9735465/src/test/scala/org/clulab/dynet/xor/Xor.scala#L33-L42) test case:
+Standard operation of DyNet should not be affected by any of the changes made.  To access the extended functionality, one needs to include two arguments with the initialization: `forward-only` and `dynamic-mem`.  The first argument is one already known to DyNet and is specified as an integer (0 or usually 1) while the second is a newcomer specified as a boolean.  In the Scala implementation which is the focus of this documentation, initialization code might look like this taken from the [Xor](https://github.com/clulab/fatdynet/blob/a7b67c9b22f182bd4dc121b790f6d78582633fcf/src/test/scala/org/clulab/dynet/xor/Xor.scala#L35-L43) test case:
 
 ```scala
 def initialize(train: Boolean = true): Unit = {
@@ -36,14 +36,14 @@ Please keep in mind these limitations:
 
 ## Operation
 
-There are (at least) two major components of DyNet which need special consideration in multithreaded environments: the computation graph and builders.  They need to be handled in different ways.  There is another minor concern with random number generation.  Please file issues if you notice problems with any other components.
+There are (at least) two major components of DyNet which need special consideration in multithreaded environments: the computation graph and builders.  They are handled in slightly different ways.  There is another minor concern with random number generation.  Please file issues if you notice problems with any other components.
 
 ### Computation Graph
 
 The C++ layer in DyNet has enforced a one computation graph at a time policy even though much of DyNet is able to deal with multiple instances.  The enforcement has been removed and the (dynamic) memory allocator in particular modified to match.  At the Java layer, the policy was enforced with a singleton, which is now being sidestepped.  The Scala layer makes such extensive use of the expected Java singleton, that it is infeasible to allow for explicit `ComputationGraph` objects being constructed and passed around.  Instead, the multithreaded implementation is a compromise, one which strongly influences how code can be structured.
 
 Rather than there being a single `ComputationGraph` per program, there is now an (implicit) single `ComputationGraph` per thread.  This means that if you write `ComputationGraph.renew()` or `builder.newGraph()`, you will not be renewing or building *the* `ComputationGraph`, but rather the `ComputationGraph` of the current thread.  If your threads are somehow aware of each other, it won't work to have one thread manipulate the computation graphs of other threads.  It also means that there needs to be enough memory to account for one computation graph per thread even though it looks like there is only one total.  Neither the Scala nor Java computation graphs should be created directly from their constructors in client code.
-If one can follow these rules, there should be little code related to computation graphs that needs to change in order to achieve multithreaded operation.  There are examples in [Xor](https://github.com/clulab/fatdynet/blob/kwalcock-threaded/src/test/scala/org/clulab/dynet/xor/Xor.scala#L46) which uses a `ComputationGraph` directly and in [Lstm](https://github.com/clulab/fatdynet/blob/kwalcock-threaded/src/test/scala/org/clulab/dynet/lstm/Lstm.scala#L67) which manipulates one through a `VanillaLstmBuilder`.  Both are able to operate in single and multithreaded modes.
+If one can follow these rules, there should be little code related to computation graphs that needs to change in order to achieve multithreaded operation.  There are examples in [Xor](https://github.com/clulab/fatdynet/blob/a7b67c9b22f182bd4dc121b790f6d78582633fcf/src/test/scala/org/clulab/dynet/xor/Xor.scala#L48) which uses a `ComputationGraph` directly and in [Lstm](https://github.com/clulab/fatdynet/blob/a7b67c9b22f182bd4dc121b790f6d78582633fcf/src/test/scala/org/clulab/dynet/lstm/Lstm.scala#L20) which manipulates one through a `VanillaLstmBuilder`.  Both are able to operate in single and multithreaded modes.
 
 ### Builders
 
