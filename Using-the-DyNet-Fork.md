@@ -36,10 +36,9 @@ There are no other changes in this section.
 ### Check that the compilation succeeded (C++):
 This section is new.  You may want to try the `ser-par` test program which isn't part of the original DyNet.
 ```sh
-$ cd ../.. # return to the build directory
 $ cd examples
 $ ./ser-par
-$ cd .. # return to the build directory
+$ cd ..
 ```
 
 ### Check that the compilation succeeded (Scala):
@@ -78,4 +77,20 @@ The example C++ program should not have changed, so there is no reason to revisi
 
 
 ## On <a id="windows">Windows</a>
+
+The directory structure includes a few additions, but it is not necessary to access them.
+
+### Tool
+No changes in instruction
+
+### Code
+Download from `https://github.com/kwalcock/dynet/archive/master.zip`.
+
+Do not edit any of the files `dynet_swig.i` or `io.cc`.
+
+### Build
+Change the `cmake` command to `cmake .. -DSWIG_EXECUTABLE=D:/Users/you/Projects/dynet/swigwin-3.0.12/swigwin-3.0.12/swig.exe -DSWIG_DIR=D:/Users/you/Projects/dynet/swigwin-3.0.12/swigwin-3.0.12 -DEIGEN3_INCLUDE_DIR=D:/Users/you/Projects/dynet/eigen-eigen-b2e267dc99d4/eigen-eigen-b2e267dc99d4 -DENABLE_CPP_EXAMPLES=ON -DENABLE_SWIG=ON -DENABLE_ZIP=ON -DENABLE_RELOCATABLE=ON -G"Visual Studio 14 2015 Win64"`, adjusted as needed for your directory structure.
+
+### Test
+You might additionally build and run the `ser-par` project.
 
