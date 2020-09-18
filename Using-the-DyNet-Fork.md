@@ -49,5 +49,33 @@ No changes in instruction
 No changes in instruction
 
 ## On <a id="linux">Linux</a>
+
+The directory structure includes a few additions, but it is not necessary to access them.
+
+### Tool
+No changes in instruction
+
+### Code
+1. For DyNet, use `git clone https://github.com/kwalcock/dynet.git` and do not checkout any tags.
+1. Do not edit any of `build.sbt`, dynet_swig.i`, `io.cc`, 
+
+### Build
+The `cmake` command should be changed to account for the additional functionality:
+`cmake .. -DSCALA_VERSION=2.11.11 -DEIGEN3_INCLUDE_DIR=../../eigen -DENABLE_CPP_EXAMPLES=ON -DENABLE_SWIG=ON -DENABLE_ZIP=ON -DENABLE_NONNATIVE=ON -DENABLE_RELOCATABLE=ON`.
+
+### Test
+In addition to the other tests, one might run the `ser-par` example:
+```
+$ cd examples
+$ ./ser-par
+$ cd ..
+```
+
+### Update
+Again the `cmake` command should be changed: `cmake .. -DSCALA_VERSION=2.12.4 -DEIGEN3_INCLUDE_DIR=../../eigen -DENABLE_CPP_EXAMPLES=ON -DENABLE_SWIG=ON -DENABLE_ZIP=ON -DENABLE_NONNATIVE=ON -DENABLE_RELOCATABLE=ON`.
+
+The example C++ program should not have changed, so there is no reason to revisit it.
+
+
 ## On <a id="windows">Windows</a>
 
