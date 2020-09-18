@@ -1,11 +1,53 @@
 The intial versions of *fatdynet* did not require particularly many changes to the original *DyNet* source code,
-and those changes could be documented on these wiki pages.  Beginning with version 0.2.3, zip support was added, which entailed too many changes to track in the same way.  The *DyNet* repository was consequently forked.  Then it
-no longer made sense to separately track the several simple changes required of the original code.  These have been
-incorporated into the fork and in some cases propagated back to the original project, although they have not necessarily
-been included in a release.  It is therefore recommended that people interested in compiling *DyNet* for use in a
-*fatdynet* way make use of this forked version.
+and those changes could be documented on these wiki pages.  Beginning with version 0.2.3, zip support was added,
+which entailed too many changes to track in the same way.  The *DyNet* repository was consequently
+[forked](https://github.com/kwalcock/dynet).  Then it no longer made sense to separately track the several simple
+changes required of the original code.  These have been incorporated into the fork and in some cases propagated
+back to the original project, although they have not necessarily been included in a release.  It is therefore
+recommended that people interested in compiling *DyNet* for use in a *fatdynet* way make use of this forked version.
 
-Updated instructions are forthcoming...
+These instructions explain how compiling this forked version differs from [compiling the original version](https://github.com/clulab/fatdynet/wiki/Compiling-DyNet-for-Scala).
 
-Be sure to see files in the build directory for arguments to the `cmake` command and for relinking.
+- <a href="#mac">Mac</a>
+- <a href="#linux">Linux</a>
+- <a href="#windows">Windows</a>
+
+***
+
+## On <a id="mac">Mac</a> OS X
+
+###  Install homebrew, if you don't have it:
+No changes in instruction
+
+### Install necessary tools:
+No changes in instruction
+
+### Clone DyNet:
+Use `git clone https://github.com/kwalcock/dynet.git` instead.
+
+### Compile the C++ DyNet with SWIG support:
+Do not edit any of the files.  Leave `build.sbt`, `dynet_swig.i`, and others unchanged.
+
+Change the `cmake` command to `cmake .. -DEIGEN3_INCLUDE_DIR=/usr/local/include/eigen3/ -DENABLE_CPP_EXAMPLES=ON -DENABLE_SWIG=ON -DENABLE_ZIP=ON -DENABLE_NONNATIVE=ON -DENABLE_RELOCATABLE=ON -DSCALA_VERSION=2.12.4`, depending on where example eigen3 was installed.  This command is recorded
+in [`cmake.mac.sh`](https://github.com/clulab/fatdynet/blob/master/build/cmake.mac.sh).
+
+There are no other changes in this section.
+
+### Check that the compilation succeeded (C++):
+This section is new.  You may want to try the `ser-par` test program which isn't part of the original DyNet.
+```sh
+$ cd ../.. # return to the build directory
+$ cd examples
+$ ./ser-par
+$ cd .. # return to the build directory
+```
+
+### Check that the compilation succeeded (Scala):
+No changes in instruction
+
+### Check that the compilation succeeded (Python):
+No changes in instruction
+
+## On <a id="linux">Linux</a>
+## On <a id="windows">Windows</a>
 
