@@ -1,3 +1,7 @@
+*Although these instructions largely still apply, some of the steps can be simplified if you use a [fork](https://github.com/kwalcock/dynet) of DyNet.
+The differences are explained on the page [Using the DyNet Fork](https://github.com/clulab/fatdynet/wiki/Using-the-DyNet-Fork).  Please still read
+this page for orientation, but then consult the other for modifications.*
+
 For the preparation of the DyNet libraries that are included in this repository, we standardized across the platforms on Oracle Java 1.8.0_162 and Scala 2.11.11 and 2.12.4.  These particular versions aren't necessarily required, but they are the ones tested and the ones to use for replication.
 
 - <a href="#mac">Mac</a>
