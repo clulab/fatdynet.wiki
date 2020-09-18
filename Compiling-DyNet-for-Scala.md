@@ -184,7 +184,7 @@ The Eigen vector library and DyNet "Dynamic Neural Network Toolkit" are distribu
    ```
    echo -e "\njavaOptions in Test ++= Seq(\"-Xms1G\", \"-XX:+CMSClassUnloadingEnabled\", \"-XX:+UseConcMarkSweepGC\")" >> contrib/swig/build.sbt
    ```
-1. <a id="linuxswig">There</a> is one source file, `dynet_swig.i`, that contains a command that Windows will not heed.  For the sake of compatability, the line should be changed for all platforms.  The old line looks like<br>
+1. <a id="linuxswig">There</a> is one source file, `dynet_swig.i`, that contains a command that Windows will not heed.  For the sake of compatibility, the line should be changed for all platforms.  The old line looks like<br>
 `File tempFile = File.createTempFile("dynet", "");`<br>
 and the new line should be<br>
 `File tempFile = File.createTempFile("dynet", ".dll");`<br>
