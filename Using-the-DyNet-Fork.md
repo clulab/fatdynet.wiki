@@ -56,11 +56,12 @@ No changes in instruction
 
 ### Code
 1. For DyNet, use `git clone https://github.com/kwalcock/dynet.git` and do not checkout any tags.
-1. Do not edit any of `build.sbt`, dynet_swig.i`, `io.cc`, 
+1. Do not edit any of `build.sbt`, `dynet_swig.i`, `io.cc`, 
 
 ### Build
 The `cmake` command should be changed to account for the additional functionality:
-`cmake .. -DSCALA_VERSION=2.11.11 -DEIGEN3_INCLUDE_DIR=../../eigen -DENABLE_CPP_EXAMPLES=ON -DENABLE_SWIG=ON -DENABLE_ZIP=ON -DENABLE_NONNATIVE=ON -DENABLE_RELOCATABLE=ON`.
+`cmake .. -DSCALA_VERSION=2.11.11 -DEIGEN3_INCLUDE_DIR=../../eigen -DENABLE_CPP_EXAMPLES=ON -DENABLE_SWIG=ON -DENABLE_ZIP=ON -DENABLE_NONNATIVE=ON -DENABLE_RELOCATABLE=ON`.  This command is recorded
+in [`cmake.linux.sh`](https://github.com/clulab/fatdynet/blob/master/build/cmake.linux.sh).
 
 ### Test
 In addition to the other tests, one might run the `ser-par` example:
@@ -84,13 +85,16 @@ The directory structure includes a few additions, but it is not necessary to acc
 No changes in instruction
 
 ### Code
-Download from `https://github.com/kwalcock/dynet/archive/master.zip`.
+Download from [https://github.com/kwalcock/dynet/archive/master.zip](https://github.com/kwalcock/dynet/archive/master.zip).
 
 Do not edit any of the files `dynet_swig.i` or `io.cc`.
 
 ### Build
-Change the `cmake` command to `cmake .. -DSWIG_EXECUTABLE=D:/Users/you/Projects/dynet/swigwin-3.0.12/swigwin-3.0.12/swig.exe -DSWIG_DIR=D:/Users/you/Projects/dynet/swigwin-3.0.12/swigwin-3.0.12 -DEIGEN3_INCLUDE_DIR=D:/Users/you/Projects/dynet/eigen-eigen-b2e267dc99d4/eigen-eigen-b2e267dc99d4 -DENABLE_CPP_EXAMPLES=ON -DENABLE_SWIG=ON -DENABLE_ZIP=ON -DENABLE_RELOCATABLE=ON -G"Visual Studio 14 2015 Win64"`, adjusted as needed for your directory structure.
+Change the `cmake` command to `cmake .. -DSWIG_EXECUTABLE=D:/Users/you/Projects/dynet/swigwin-3.0.12/swigwin-3.0.12/swig.exe -DSWIG_DIR=D:/Users/you/Projects/dynet/swigwin-3.0.12/swigwin-3.0.12 -DEIGEN3_INCLUDE_DIR=D:/Users/you/Projects/dynet/eigen-eigen-b2e267dc99d4/eigen-eigen-b2e267dc99d4 -DENABLE_CPP_EXAMPLES=ON -DENABLE_SWIG=ON -DENABLE_ZIP=ON -DENABLE_RELOCATABLE=ON -G"Visual Studio 14 2015 Win64"`, adjusted as needed for your directory structure.  This command is recorded
+in [`cmake.windows.sh`](https://github.com/clulab/fatdynet/blob/master/build/cmake.windows.sh).
 
 ### Test
 You might additionally build and run the `ser-par` project.
 
+### Update
+No changes in instruction
