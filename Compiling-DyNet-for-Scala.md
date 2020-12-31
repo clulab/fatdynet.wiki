@@ -147,6 +147,8 @@ You may not have pre-installed all the tools required for the procedure.  Depend
 1. `swig` eventually creates the `scala` interface for DyNet.  Version 3.0.11+ is required.
     1. For Ubuntu 18.04, the standard version suffices.<br>
     `sudo apt-get install swig`
+    1. For Ubuntu 20.04, the standard version, 4.0.1 at this time, is too new and will generate Java code that will not compile, at least not with Java 8.  The earlier version of `swig` works, though.
+    `sudo apt-get install swig3.0`
     1. For earlier versions of Ubuntu (like 16.04 or 14.04), the standard version is too old and an alternative procedure is required.
     These are based on instructions at [http://weegreenblobbie.com/?p=263](http://weegreenblobbie.com/?p=263).
       ```
