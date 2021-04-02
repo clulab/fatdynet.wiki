@@ -1,6 +1,6 @@
 ## Abstract
 
-Versions 0.2.6 of this project and higher support multithreading.  The information in the following sections may be critical to making sense of it.
+Future versions ~~Versions 0.2.6~~ of this project ~~and higher~~ will support multithreading.  The information in the following sections may be critical to making sense of it.
 
 ## Introduction
 DyNet is designed for single-threaded operation.  This can be observed from messages such as
