@@ -18,15 +18,20 @@ For the preparation of the DyNet libraries that are included in this repository,
 ### Install necessary tools:
 `xcode-select --install`
 
-`brew install cmake hg`
+~~`brew install cmake hg`~~
 
-To get the very latest version of `eigen` use this command:
+`brew install cmake`
 
-`brew install --HEAD eigen`
+~~To get the very latest version of `eigen` use this command:~~
 
-Alternatively, to get an "approved" version, use this command:
+~~`brew install --HEAD eigen`~~
 
-`hg clone https://bitbucket.org/eigen/eigen/ -r b2e267d`
+~~Alternatively, to get an "approved" version, use this command:~~
+
+~~`hg clone https://bitbucket.org/eigen/eigen/ -r b2e267d`~~
+
+Use your web browser to download an "approved" version of `eigen` from [https://github.com/clab/dynet/releases/download/2.1/eigen-b2e267dc99d4.zip](https://github.com/clab/dynet/releases/download/2.1/eigen-b2e267dc99d4.zip). 
+
 
 Continue with
 
