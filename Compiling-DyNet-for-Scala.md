@@ -32,7 +32,7 @@ For the preparation of the DyNet libraries that are included in this repository,
 
 ~~`hg clone https://bitbucket.org/eigen/eigen/ -r b2e267d`~~
 
-Use your web browser to download an "approved" version of `eigen` from [https://github.com/clab/dynet/releases/download/2.1/eigen-b2e267dc99d4.zip](https://github.com/clab/dynet/releases/download/2.1/eigen-b2e267dc99d4.zip). 
+Use your web browser to download an "approved" version of `eigen` from [https://github.com/clab/dynet/releases/download/2.1/eigen-b2e267dc99d4.zip](https://github.com/clab/dynet/releases/download/2.1/eigen-b2e267dc99d4.zip) and unzip it.  Remember the location of the directory that gets created, probably `eigen-b2e267dc99d4`, for later use.
 
 
 Continue with
@@ -43,14 +43,13 @@ Continue with
 
 ### Clone DyNet:
 `git clone https://github.com/clab/dynet.git`
+`cd dynet`
 
 OPTIONAL, if you choose to use a stable tag:
 
 `git checkout tags/2.1 -b 2.1`
 
 ### Compile the C++ DyNet with SWIG support:
-`cd dynet/`
-
 `mkdir build`
 
 `cd build/`
@@ -61,9 +60,16 @@ Before running the commands below:
 * If your goal to produce Java files that are also compatible with Windows, modify one line of `../contrib/swig/dynet_swig.i`.  The Linux <a href="#user-content-linuxswig">instructions</a> below explain a procedure that can be used on a Mac.
 * Correct one bug in the code, which has been done for you in *fatdynet* versions 0.2.2 and above.  Again,
 the Linux <a href="#user-content-linuxoverflow"> instructions</a> can be used for Mac.
-* If you installed the `--HEAD` version of `eigen`, use the installation directory that `brew` used in the following command.  Otherwise, change the example to specify the directory that `hg` used.
+* ~~If you installed the `--HEAD` version of `eigen`, use the installation directory that `brew` used in the following command.  Otherwise, change the example to specify the directory that `hg` used.~~
+* Since you downloaded and unzipped `eigen`, it will be located in the `<eigen_directory>` that you noted earlier.  Substitute the directory for the placeholder.
 
-`cmake .. -DEIGEN3_INCLUDE_DIR=/usr/local/include/eigen3/ -DENABLE_CPP_EXAMPLES=ON -DENABLE_SWIG=ON -DSCALA_VERSION=2.12.4`
+~~`cmake .. -DEIGEN3_INCLUDE_DIR=/usr/local/include/eigen3/ -DENABLE_CPP_EXAMPLES=ON -DENABLE_SWIG=ON -DSCALA_VERSION=2.12.4`~~
+
+`cmake .. -DEIGEN3_INCLUDE_DIR=<eigen_directory> -DENABLE_CPP_EXAMPLES=ON -DENABLE_SWIG=ON -DSCALA_VERSION=2.12.4`
+
+If you happen to have an Apple processors, like an M1, instead of Intel, add `-DENABLE_APPLE` like this:
+
+`cmake .. -DEIGEN3_INCLUDE_DIR=<eigen_directory> -DENABLE_CPP_EXAMPLES=ON -DENABLE_SWIG=ON -DENABLE_APPLE=ON -DSCALA_VERSION=2.12.4`
 
 If you want to generate the Python wrapper as well:
 * Run `pip install cython` before running the `cmake` command above; then
