@@ -37,7 +37,9 @@ Use your web browser to download an "approved" version of `eigen` from [https://
 
 Continue with
 
-`brew install swig`
+~~`brew install swig`~~
+
+The version of `swig` that `brew` would install is too modern to work with this project.  Please use `swig-3.0.12`. possibly downloaded from [sourceforge](https://sourceforge.net/projects/swig/files/latest/download).  Make it available for use from the command line.  One way to do this is to unzip it in a directory and then add the directory containing the `swig` executable to the `PATH` environment variable.
 
 `brew install sbt@1`
 
