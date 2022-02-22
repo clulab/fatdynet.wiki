@@ -28,7 +28,11 @@ Use `git clone https://github.com/kwalcock/dynet.git` instead.
 ### Compile the C++ DyNet with SWIG support:
 Do not edit any of the files.  Leave `build.sbt`, `dynet_swig.i`, and others unchanged.
 
-Change the `cmake` command to `cmake .. -DEIGEN3_INCLUDE_DIR=/usr/local/include/eigen3/ -DENABLE_CPP_EXAMPLES=ON -DENABLE_SWIG=ON -DENABLE_ZIP=ON -DENABLE_NONNATIVE=ON -DENABLE_RELOCATABLE=ON -DSCALA_VERSION=2.12.4`, depending on where example eigen3 was installed.  This command is recorded
+Change the `cmake` command to
+
+```cmake .. -DEIGEN3_INCLUDE_DIR=<eigen_directory> -DENABLE_CPP_EXAMPLES=ON -DENABLE_SWIG=ON -DENABLE_ZIP=ON -DENABLE_NONNATIVE=ON -DENABLE_RELOCATABLE=ON -DSCALA_VERSION=2.12.4```
+
+depending on where eigen3 was installed.  This command is recorded
 in [`cmake.mac-intel.sh`](https://github.com/clulab/fatdynet/blob/master/build/cmake.mac-intel.sh).  A similar command, with the addition of `-DENABLE_APPLE=ON` is recorded in [`cmake.mac-m1.sh`](https://github.com/clulab/fatdynet/blob/master/build/cmake.mac-m1.sh) to account for machines running on Apple silicon.
 
 There are no other changes in this section.
