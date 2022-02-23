@@ -73,6 +73,20 @@ If you happen to have an Apple processors, like an M1, instead of Intel, add `-D
 
 `cmake .. -DEIGEN3_INCLUDE_DIR=<eigen_directory> -DENABLE_CPP_EXAMPLES=ON -DENABLE_SWIG=ON -DENABLE_APPLE=ON -DSCALA_VERSION=2.12.4`
 
+There may be complaints such as this:
+
+```
+Could NOT find JNI (missing: JAVA_INCLUDE_PATH JAVA_INCLUDE_PATH2 JAVA_SWT_INCLUDE_PATH)
+```
+
+In that case, add extra arguments to the `cmake` command like these:
+
+```
+-DJAVA_INCLUDE_PATH=<Path to Java>/include
+-DJAVA_INCLUDE_PATH2=<Path to Java>/include/darwin
+-DJAVA_AWT_INCLUDE_ATH=<Path to Java>/include
+```
+
 If you want to generate the Python wrapper as well:
 * Run `pip install cython` before running the `cmake` command above; then
 * Add `` -DPYTHON=`which python` `` to the `cmake` command.
