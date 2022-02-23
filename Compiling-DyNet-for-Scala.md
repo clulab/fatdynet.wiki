@@ -79,12 +79,12 @@ There may be complaints such as this:
 Could NOT find JNI (missing: JAVA_INCLUDE_PATH JAVA_INCLUDE_PATH2 JAVA_SWT_INCLUDE_PATH)
 ```
 
-In that case, add extra arguments to the `cmake` command like these:
+In that case, add extra arguments to the `cmake` command like these, depending on your Java distribution and location:
 
 ```
--DJAVA_INCLUDE_PATH=<Path to Java>/include
--DJAVA_INCLUDE_PATH2=<Path to Java>/include/darwin
--DJAVA_AWT_INCLUDE_ATH=<Path to Java>/include
+-DJAVA_INCLUDE_PATH=<java_directory>/include
+-DJAVA_INCLUDE_PATH2=<java_directory>/include/darwin
+-DJAVA_AWT_INCLUDE_ATH=<java_directory>/include
 ```
 
 If you want to generate the Python wrapper as well:
